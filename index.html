@@ -1,1097 +1,687 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080b12" />
-  <meta name="description" content="Shivam Malik — B.Sc. in Physics, Statistics & Mathematics. Building statistical simulations, Python projects and quantitative tools." />
-  <meta property="og:title" content="Shivam Malik — Python & Quantitative Projects" />
-  <meta property="og:description" content="A portfolio of statistical simulations, Python projects and continuous learning." />
-  <meta property="og:type" content="website" />
-  <title>Shivam Malik — Python, Statistics & Quantitative Projects</title>
+  <title>Shivam Malik — Data Scientist, ML Engineer & Applied Mathematician</title>
+
+  <!-- Peak Editorial & Technical Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
+    /* ==========================================================================
+       1. ARCHITECTURAL DESIGN TOKENS & THEME SYSTEM
+       ========================================================================== */
     :root {
-      color-scheme: dark;
-      --bg: #080b12;
-      --bg-soft: #0d121d;
-      --panel: rgba(17, 24, 38, .78);
-      --panel-solid: #111826;
-      --panel-raised: #151f30;
-      --text: #f2f5fa;
-      --muted: #9aa7ba;
-      --subtle: #6e7c91;
-      --line: rgba(177, 196, 224, .13);
-      --line-strong: rgba(177, 196, 224, .23);
-      --lime: #c4f46b;
-      --cyan: #70e1d6;
-      --blue: #8aa7ff;
-      --max: 1160px;
-      --ease: cubic-bezier(.2,.75,.25,1);
-      --shadow: 0 24px 80px rgba(0,0,0,.32);
+      --bg: #050608;
+      --bg-elevated: #0B0D12;
+      --surface: #121620;
+      --surface-hover: #171C28;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-strong: rgba(255, 255, 255, 0.16);
+
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --muted: #8491A6;
+
+      /* Dynamic Signature Accent (Default: Quantum Cyan) */
+      --accent: #38BDF8;
+      --accent-deep: #0EA5E9;
+      --accent-rgb: 56, 189, 248;
+      --accent-soft: rgba(var(--accent-rgb), 0.11);
+      --accent-border: rgba(var(--accent-rgb), 0.32);
+      --accent-glow: rgba(var(--accent-rgb), 0.28);
+
+      --figma-magenta: #F43F5E;
+      --figma-magenta-soft: rgba(244, 63, 94, 0.45);
+
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --nav-height: 68px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --shadow-studio: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-    body {
+
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
-      min-width: 320px;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
       color: var(--text);
-      background:
-        radial-gradient(ellipse 55% 32% at 75% -8%, rgba(95, 124, 255, .15), transparent 70%),
-        radial-gradient(ellipse 45% 30% at 0% 28%, rgba(112, 225, 214, .075), transparent 75%),
-        var(--bg);
-      font: 400 16px/1.7 "DM Sans", system-ui, sans-serif;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .16;
-      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size: 62px 62px; mask-image: linear-gradient(to bottom, black, transparent 86%);
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
+
+    ::selection {
+      background: var(--accent);
+      color: #050608;
+    }
+
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
-    ::selection { background: rgba(196,244,107,.28); color: white; }
-    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
-    .mono, .eyebrow, .nav-index, .project-meta, .mini-label { font-family: "IBM Plex Mono", monospace; }
-    .eyebrow { color: var(--lime); font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 500; }
-    .muted { color: var(--muted); }
-    .top-progress { position: fixed; z-index: 1000; inset: 0 auto auto 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--lime), var(--cyan), var(--blue)); box-shadow: 0 0 16px rgba(112,225,214,.45); }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
-    /* Navigation */
-    .site-header { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid transparent; transition: background .35s, border-color .35s; }
-    .site-header.scrolled { background: rgba(8,11,18,.78); border-color: var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-    .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font: 700 1.04rem "Space Grotesk", sans-serif; letter-spacing: -.045em; white-space: nowrap; }
-    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #0b1105; background: linear-gradient(140deg, var(--lime), #8ce6c3); font-size: .82rem; box-shadow: 0 7px 26px rgba(196,244,107,.13); }
-    .brand-name span { color: var(--lime); }
-    .nav-links { display: flex; align-items: center; gap: clamp(17px, 2.3vw, 30px); color: var(--muted); font-size: .83rem; }
-    .nav-links a { position: relative; padding: 9px 0; transition: color .25s; }
-    .nav-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 1px; background: var(--lime); transition: right .3s var(--ease); }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .nav-links a:hover::after, .nav-links a.active::after { right: 0; }
-    .nav-cta { padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .8rem; font-weight: 700; transition: .3s var(--ease); }
-    .nav-cta:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-2px); }
-    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 13px; cursor: pointer; }
-    .menu-toggle svg { width: 19px; height: 19px; }
+    .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Hero */
-    .hero { position: relative; min-height: 670px; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(350px,.9fr); align-items: center; gap: clamp(34px, 6vw, 84px); padding-block: 88px 108px; }
-    .hero::before { content: ""; position: absolute; width: 420px; height: 420px; top: 70px; left: -220px; border-radius: 50%; background: rgba(112,225,214,.07); filter: blur(90px); pointer-events: none; }
-    .hero-copy { position: relative; z-index: 1; }
-    .status-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; color: #c6d2e3; background: rgba(17,24,38,.58); font: 500 .7rem "IBM Plex Mono", monospace; letter-spacing: .035em; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(196,244,107,.55); animation: pulse 2.2s infinite; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 { max-width: 760px; margin: 24px 0 23px; font: 600 clamp(3.35rem, 7.3vw, 6.65rem)/.99 "Space Grotesk", sans-serif; letter-spacing: -.085em; }
-    h1 .line-muted { color: #8492a8; }
-    h1 .gradient-text { color: transparent; background: linear-gradient(100deg, var(--lime) 5%, var(--cyan) 55%, #a4b5ff 100%); background-clip: text; -webkit-background-clip: text; }
-    .hero-lede { max-width: 620px; margin-bottom: 30px; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.85; }
-    .hero-lede strong { color: #e8edf5; font-weight: 600; }
-    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 48px; padding: 0 19px; border: 1px solid var(--line-strong); border-radius: 13px; font-size: .84rem; font-weight: 700; transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s; }
-    .btn svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
-    .btn:hover { transform: translateY(-3px); }
-    .btn:hover svg { transform: translate(2px,-2px); }
-    .btn-primary { color: #101707; background: linear-gradient(120deg, var(--lime), #a9e995); border-color: transparent; box-shadow: 0 12px 30px rgba(196,244,107,.12); }
-    .btn-primary:hover { box-shadow: 0 16px 38px rgba(196,244,107,.22); }
-    .btn-ghost { color: #e8edf5; background: rgba(17,24,38,.52); }
-    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
-    .hero-footnote { display: flex; align-items: center; gap: 13px; margin-top: 43px; color: var(--subtle); font: .68rem "IBM Plex Mono", monospace; letter-spacing: .035em; }
-    .hero-footnote::before { content: ""; width: 34px; height: 1px; background: var(--line-strong); }
+    /* ==========================================================================
+       2. STUDIO CANVAS BACKDROP, FILM GRAIN & COLOR RIPPLE
+       ========================================================================== */
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(ellipse 75% 48% at 50% -12%, rgba(var(--accent-rgb), 0.11), transparent 65%),
+        radial-gradient(ellipse 45% 40% at 88% 28%, rgba(var(--accent-rgb), 0.055), transparent 60%),
+        radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      transition: background-image 0.5s ease;
+    }
 
-    /* Animated visual card */
-    .hero-visual { position: relative; min-height: 470px; display: grid; place-items: center; isolation: isolate; }
-    .visual-glow { position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 30deg, rgba(196,244,107,.14), rgba(112,225,214,.05), rgba(138,167,255,.16), rgba(196,244,107,.14)); filter: blur(55px); animation: slow-rotate 22s linear infinite; }
-    .visual-card { position: relative; z-index: 2; width: min(100%, 430px); padding: 23px; border: 1px solid rgba(177,196,224,.2); border-radius: 25px; background: linear-gradient(145deg, rgba(25,36,54,.94), rgba(11,17,28,.94)); box-shadow: var(--shadow), inset 0 1px rgba(255,255,255,.05); transform: perspective(900px) rotateY(-5deg) rotateX(2deg); transition: transform .6s var(--ease), border-color .4s; }
-    .visual-card:hover { transform: perspective(900px) rotateY(0) rotateX(0) translateY(-5px); border-color: rgba(196,244,107,.35); }
-    .visual-card-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-    .visual-card-top span:first-child { color: #dce5f2; font: 500 .72rem "IBM Plex Mono", monospace; letter-spacing: .08em; }
-    .window-dots { display: flex; gap: 5px; }
-    .window-dots i { display: block; width: 6px; height: 6px; border-radius: 50%; background: #53627a; }
-    .window-dots i:first-child { background: var(--lime); }
-    .visual-kicker { margin: 22px 0 4px; color: var(--subtle); font: .64rem "IBM Plex Mono", monospace; letter-spacing: .14em; }
-    .visual-title { margin: 0; font: 600 1.42rem "Space Grotesk", sans-serif; letter-spacing: -.045em; }
-    .chart { position: relative; height: 172px; margin: 22px 0 17px; overflow: hidden; border-radius: 14px; background: linear-gradient(180deg, rgba(112,225,214,.035), rgba(112,225,214,0)); }
-    .chart-grid { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0, transparent 41px, rgba(177,196,224,.11) 42px), repeating-linear-gradient(to right, transparent 0, transparent 54px, rgba(177,196,224,.055) 55px); }
-    .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .chart-line { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw-line 2.3s .5s var(--ease) forwards; }
-    .chart-area { opacity: 0; animation: fade-in 1.2s 1.9s forwards; }
-    .visual-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
-    .visual-metric { padding: 12px 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.018); }
-    .visual-metric strong { display: block; color: #f2f6fc; font: 600 1.13rem "Space Grotesk", sans-serif; letter-spacing: -.04em; }
-    .visual-metric span { display: block; margin-top: 3px; color: var(--subtle); font: .58rem "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .07em; }
-    .orbit { position: absolute; z-index: 1; width: 490px; height: 490px; border: 1px solid rgba(138,167,255,.16); border-radius: 50%; animation: slow-rotate 34s linear infinite; }
-    .orbit::before, .orbit::after { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 22px rgba(112,225,214,.8); }
-    .orbit::before { top: 72px; left: 58px; }
-    .orbit::after { bottom: 65px; right: 53px; width: 7px; height: 7px; background: var(--lime); box-shadow: 0 0 20px rgba(196,244,107,.8); }
-    .float-note { position: absolute; z-index: 3; padding: 10px 13px; border: 1px solid var(--line-strong); border-radius: 12px; color: #dce5f2; background: rgba(13,19,30,.86); box-shadow: 0 10px 30px rgba(0,0,0,.22); font: .65rem "IBM Plex Mono", monospace; backdrop-filter: blur(12px); animation: float 6s ease-in-out infinite; }
-    .float-note.one { top: 36px; right: 0; }
-    .float-note.two { left: -4px; bottom: 52px; animation-delay: -2.6s; }
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-    /* Sections */
-    section { position: relative; padding: 105px 0; border-top: 1px solid var(--line); }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
-    .section-title { margin: 12px 0 0; font: 600 clamp(2.2rem, 4.6vw, 3.8rem)/1.04 "Space Grotesk", sans-serif; letter-spacing: -.075em; }
-    .section-intro { max-width: 390px; margin: 0 0 3px; color: var(--muted); font-size: .9rem; }
-    .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; }
-    .glass-panel { border: 1px solid var(--line); border-radius: 21px; background: linear-gradient(145deg, rgba(20,29,44,.88), rgba(13,19,30,.82)); box-shadow: inset 0 1px rgba(255,255,255,.025); }
-    .about-copy { padding: clamp(25px,4vw,38px); }
-    .about-copy p { margin: 15px 0 0; color: var(--muted); line-height: 1.9; }
-    .about-copy p strong { color: var(--text); font-weight: 600; }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
-    .tag { display: inline-flex; align-items: center; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: #c5d0df; background: rgba(255,255,255,.018); font: .65rem "IBM Plex Mono", monospace; }
-    .stats-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
-    .stat-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: rgba(17,24,38,.72); transition: transform .35s var(--ease), border-color .35s, background .35s; }
-    .stat-card:hover { transform: translateY(-5px); border-color: rgba(196,244,107,.32); background: rgba(21,31,48,.9); }
-    .stat-card strong { font: 600 clamp(2rem,3.5vw,2.8rem)/1 "Space Grotesk", sans-serif; letter-spacing: -.07em; }
-    .stat-card span { color: var(--muted); font-size: .77rem; }
-    .stat-card .stat-accent { color: var(--lime); font: .64rem "IBM Plex Mono", monospace; }
+    .theme-ripple {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 8400;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.24) 0%, transparent 70%);
+      animation: themePulseWave 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-    /* Skills */
-    .skill-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
-    .skill-card { min-height: 220px; padding: 24px; transition: transform .4s var(--ease), border-color .4s, box-shadow .4s; }
-    .skill-card:hover { transform: translateY(-6px); border-color: rgba(112,225,214,.32); box-shadow: 0 18px 40px rgba(0,0,0,.18); }
-    .skill-icon { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid rgba(196,244,107,.19); border-radius: 13px; color: var(--lime); background: rgba(196,244,107,.07); }
-    .skill-icon svg { width: 20px; height: 20px; }
-    .skill-card h3 { margin: 21px 0 8px; font: 600 1.15rem "Space Grotesk", sans-serif; letter-spacing: -.035em; }
-    .skill-card p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.8; }
-    .skill-footer { margin-top: 17px; color: var(--subtle); font: .61rem "IBM Plex Mono", monospace; letter-spacing: .04em; }
+    @keyframes themePulseWave {
+      to { transform: translate(-50%, -50%) scale(95); opacity: 0; }
+    }
 
-    /* Projects */
-    .projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
-    .project-card { position: relative; display: flex; flex-direction: column; min-height: 285px; padding: 26px; border: 1px solid var(--line); border-radius: 21px; overflow: hidden; background: linear-gradient(145deg, rgba(21,31,48,.9), rgba(12,18,29,.92)); transition: transform .4s var(--ease), border-color .35s, box-shadow .4s; }
-    .project-card::before { content: ""; position: absolute; width: 200px; height: 200px; top: -125px; right: -95px; border-radius: 50%; background: var(--project-glow, rgba(196,244,107,.15)); filter: blur(60px); opacity: .6; transition: opacity .4s, transform .6s; }
-    .project-card:hover { transform: translateY(-6px); border-color: rgba(196,244,107,.35); box-shadow: 0 24px 55px rgba(0,0,0,.24); }
-    .project-card:hover::before { opacity: 1; transform: scale(1.5); }
-    .project-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .project-number { color: var(--subtle); font: .68rem "IBM Plex Mono", monospace; }
-    .project-type { padding: 6px 9px; border: 1px solid var(--line); border-radius: 999px; color: #b8c6d8; font: .6rem "IBM Plex Mono", monospace; letter-spacing: .04em; }
-    .project-symbol { display: grid; place-items: center; width: 48px; height: 48px; margin-top: 30px; border: 1px solid rgba(112,225,214,.2); border-radius: 15px; color: var(--cyan); background: rgba(112,225,214,.07); }
-    .project-symbol svg { width: 22px; height: 22px; }
-    .project-card h3 { position: relative; z-index: 1; margin: 18px 0 8px; font: 600 1.32rem "Space Grotesk", sans-serif; letter-spacing: -.045em; }
-    .project-card p { position: relative; z-index: 1; max-width: 470px; margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.8; }
-    .project-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 24px; }
-    .project-stack { color: var(--subtle); font: .66rem "IBM Plex Mono", monospace; }
-    .project-link { display: inline-flex; align-items: center; gap: 7px; color: var(--lime); font-size: .76rem; font-weight: 700; transition: gap .25s; }
-    .project-link:hover { gap: 12px; }
-    .project-link svg { width: 14px; height: 14px; }
-    .all-projects { display: flex; justify-content: center; margin-top: 28px; }
-    .research-disclaimer { display: grid; grid-template-columns: max-content 1fr; align-items: start; gap: 12px 20px; margin-top: 22px; padding: 18px 20px; border: 1px solid rgba(196,244,107,.22); border-radius: 16px; background: rgba(196,244,107,.045); }
-    .research-disclaimer-label { color: var(--lime); font: .62rem "IBM Plex Mono", monospace; letter-spacing: .07em; }
-    .research-disclaimer p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.7; }
+    /* Figma Smart Alignment Guides Layer */
+    #guide-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8600;
+      overflow: hidden;
+    }
 
+    .smart-guide {
+      position: absolute;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .smart-guide.h {
+      left: 0; right: 0; height: 1px;
+      border-top: 1px dashed var(--figma-magenta-soft);
+    }
+    .smart-guide.v {
+      top: 0; bottom: 0; width: 1px;
+      border-left: 1px dashed var(--figma-magenta-soft);
+    }
+    .smart-guide.show { opacity: 1; }
 
+    .guide-pill {
+      position: absolute;
+      background: var(--figma-magenta);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.4);
+    }
 
-    /* Quantitative Research Lab */
-    .lab-shell { padding: clamp(18px,3vw,30px); border: 1px solid var(--line-strong); border-radius: 25px; background: linear-gradient(145deg,rgba(18,27,42,.94),rgba(10,16,27,.96)); box-shadow: var(--shadow); }
-    .lab-topline { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
-    .lab-live { display:inline-flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid rgba(196,244,107,.2); border-radius:999px; color:var(--lime); background:rgba(196,244,107,.06); font: .61rem "IBM Plex Mono",monospace; letter-spacing:.06em; }
-    .lab-live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--lime); box-shadow:0 0 12px rgba(196,244,107,.7); }
-    .lab-note { color:var(--subtle); font:.62rem "IBM Plex Mono",monospace; text-align:right; }
-    .lab-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:6px; border:1px solid var(--line); border-radius:15px; background:rgba(4,8,15,.42); margin-bottom:24px; }
-    .lab-tab { display:inline-flex; align-items:center; gap:9px; min-height:42px; padding:0 14px; border:1px solid transparent; border-radius:10px; color:var(--muted); background:transparent; font-size:.76rem; font-weight:700; cursor:pointer; transition: .25s var(--ease); }
-    .lab-tab:hover { color:var(--text); background:rgba(255,255,255,.035); }
-    .lab-tab[aria-selected="true"] { color:var(--lime); border-color:rgba(196,244,107,.2); background:rgba(196,244,107,.075); }
-    .lab-tab span { color:var(--subtle); font: .6rem "IBM Plex Mono",monospace; }
-    .lab-experiment { display:none; animation:lab-enter .38s var(--ease); }
-    .lab-experiment.active { display:block; }
-    @keyframes lab-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
-    .lab-experiment-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin:5px 0 22px; }
-    .lab-experiment-heading h3 { margin:0 0 6px; font:600 clamp(1.25rem,2.4vw,1.75rem)/1.15 "Space Grotesk",sans-serif; letter-spacing:-.05em; }
-    .lab-experiment-heading p { max-width:620px; margin:0; color:var(--muted); font-size:.81rem; line-height:1.75; }
-    .lab-equation { flex:0 0 auto; padding:9px 12px; border:1px solid var(--line); border-radius:11px; color:#dce7f4; background:rgba(255,255,255,.025); font:.72rem "IBM Plex Mono",monospace; white-space:nowrap; }
-    .lab-workspace { display:grid; grid-template-columns: minmax(220px,.72fr) minmax(0,1.55fr); gap:14px; align-items:stretch; }
-    .lab-controls { display:flex; flex-direction:column; gap:15px; padding:20px; border:1px solid var(--line); border-radius:17px; background:rgba(5,10,18,.38); }
-    .lab-control { display:grid; gap:8px; }
-    .lab-control label, .lab-control .lab-label-row { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#dbe4f0; font-size:.74rem; font-weight:600; }
-    .lab-control output { color:var(--lime); font:.68rem "IBM Plex Mono",monospace; }
-    .lab-control input[type="range"] { width:100%; accent-color:var(--lime); cursor:pointer; }
-    .lab-control select { width:100%; min-height:42px; padding:0 11px; border:1px solid var(--line-strong); border-radius:10px; color:var(--text); background:#111a29; font: .78rem "DM Sans",sans-serif; }
-    .lab-help { margin:0; color:var(--subtle); font-size:.67rem; line-height:1.65; }
-    .lab-run { display:inline-flex; justify-content:center; align-items:center; gap:9px; width:100%; min-height:43px; margin-top:auto; border:1px solid rgba(196,244,107,.3); border-radius:11px; color:#101707; background:linear-gradient(120deg,var(--lime),#a9e995); font-size:.77rem; font-weight:800; cursor:pointer; transition:transform .25s var(--ease),box-shadow .25s; }
-    .lab-run:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(196,244,107,.15); }
-    .lab-run:disabled { opacity:.65; cursor:wait; transform:none; }
-    .lab-visual { min-width:0; padding:16px; border:1px solid var(--line); border-radius:17px; background:rgba(5,10,18,.38); }
-    .lab-visual-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
-    .lab-visual-top strong { color:#dce5f2; font:500 .66rem "IBM Plex Mono",monospace; letter-spacing:.06em; }
-    .lab-visual-top span { color:var(--subtle); font:.59rem "IBM Plex Mono",monospace; }
-    .lab-canvas-wrap { position:relative; width:100%; min-height:250px; border:1px solid rgba(177,196,224,.09); border-radius:12px; overflow:hidden; background:linear-gradient(180deg,rgba(112,225,214,.035),rgba(8,12,20,.08)); }
-    .lab-canvas { display:block; width:100%; height:300px; }
-    .lab-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin-top:11px; }
-    .lab-stat { min-width:0; padding:12px 11px; border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.018); }
-    .lab-stat strong { display:block; overflow:hidden; color:#f0f4fa; font:600 clamp(.91rem,1.7vw,1.2rem) "Space Grotesk",sans-serif; letter-spacing:-.045em; text-overflow:ellipsis; white-space:nowrap; }
-    .lab-stat span { display:block; margin-top:4px; color:var(--subtle); font:.55rem "IBM Plex Mono",monospace; text-transform:uppercase; letter-spacing:.045em; }
-    .lab-legend { display:flex; flex-wrap:wrap; gap:15px; margin-top:12px; color:var(--muted); font:.65rem "IBM Plex Mono",monospace; }
-    .lab-legend span { display:inline-flex; align-items:center; gap:7px; }
-    .lab-legend i { width:8px; height:8px; border-radius:2px; background:var(--cyan); }
-    .lab-legend .legend-line { width:15px; height:2px; border-radius:2px; background:var(--lime); }
-    .lab-foot { display:flex; align-items:flex-start; gap:10px; margin-top:16px; padding:12px 14px; border:1px solid rgba(138,167,255,.14); border-radius:12px; color:var(--muted); background:rgba(138,167,255,.035); font-size:.7rem; line-height:1.7; }
-    .lab-foot strong { color:#dce5f2; }
-    .lab-foot b { color:var(--blue); font:600 .62rem "IBM Plex Mono",monospace; white-space:nowrap; }
-    .lab-inline { color:var(--lime); font-family:"IBM Plex Mono",monospace; }
-    .lab-hidden { display:none !important; }
+    /* Intro Vortex Ring & Telemetry HUD */
+    .vortex-ring {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px dashed rgba(var(--accent-rgb), 0.28);
+      transform: translate(-50%, -50%) scale(0.85);
+      pointer-events: none;
+      z-index: 8700;
+      opacity: 1;
+      transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: spinSlow 10s linear infinite;
+    }
+    .vortex-ring.hidden {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.6);
+    }
+    @keyframes spinSlow { to { transform: translate(-50%, -50%) rotate(360deg); } }
 
-    /* Learning */
-    .learning-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: 18px; }
-    .learning-note { padding: 30px; }
-    .learning-note h3 { margin: 16px 0 12px; font: 600 1.55rem/1.18 "Space Grotesk", sans-serif; letter-spacing: -.05em; }
-    .learning-note p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.85; }
-    .learning-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
-    .certificate-list { display: grid; gap: 10px; }
-    .certificate { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(17,24,38,.65); transition: transform .3s var(--ease), border-color .3s; }
-    .certificate:hover { transform: translateX(5px); border-color: rgba(196,244,107,.3); }
-    .certificate-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .certificate-icon { flex: 0 0 38px; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(196,244,107,.19); border-radius: 12px; color: var(--lime); background: rgba(196,244,107,.07); }
-    .certificate-icon svg { width: 18px; height: 18px; }
-    .certificate h3 { margin: 0; font: 600 .92rem "Space Grotesk", sans-serif; }
-    .certificate p { margin: 4px 0 0; color: var(--muted); font-size: .72rem; }
-    .certificate-status { flex: 0 0 auto; color: var(--lime); font: .59rem "IBM Plex Mono", monospace; text-align: right; }
-    .certificate-status span { display: block; margin-top: 4px; color: var(--subtle); }
+    .intro-hud {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 8800;
+      background: rgba(11, 13, 18, 0.92);
+      border: 1px solid var(--hairline-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0.62rem 1.2rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .intro-hud.hidden {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.9);
+    }
 
-    /* Journey */
-    .journey { padding: 10px 0 0; }
-    .journey-item { position: relative; display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 0 0 30px; }
-    .journey-item:not(:last-child)::before { content: ""; position: absolute; top: 9px; left: 5px; bottom: -2px; width: 1px; background: linear-gradient(var(--line-strong), transparent); }
-    .journey-date { position: relative; padding-left: 25px; color: var(--lime); font: .68rem "IBM Plex Mono", monospace; letter-spacing: .04em; }
-    .journey-date::before { content: ""; position: absolute; top: 6px; left: 0; width: 10px; height: 10px; border: 2px solid var(--lime); border-radius: 50%; background: var(--bg); box-shadow: 0 0 16px rgba(196,244,107,.24); }
-    .journey-content h3 { margin: 0 0 5px; font: 600 1.05rem "Space Grotesk", sans-serif; }
-    .journey-content p { max-width: 720px; margin: 0; color: var(--muted); font-size: .84rem; }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulseBeacon 1.2s infinite ease-in-out;
+    }
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
 
-    /* Contact */
-    .contact-panel { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; padding: clamp(28px,5vw,58px); border: 1px solid rgba(196,244,107,.19); border-radius: 26px; overflow: hidden; background: radial-gradient(ellipse at 100% 0%, rgba(112,225,214,.12), transparent 54%), linear-gradient(135deg, rgba(25,37,55,.92), rgba(13,19,30,.95)); box-shadow: var(--shadow); }
-    .contact-panel::after { content: ""; position: absolute; right: -125px; bottom: -230px; width: 390px; height: 390px; border: 1px solid rgba(196,244,107,.12); border-radius: 50%; box-shadow: 0 0 0 38px rgba(196,244,107,.018), 0 0 0 80px rgba(112,225,214,.015); pointer-events: none; }
-    .contact-panel h2 { max-width: 540px; margin: 13px 0 12px; font: 600 clamp(2.2rem,4.7vw,3.65rem)/1.05 "Space Grotesk", sans-serif; letter-spacing: -.075em; }
-    .contact-panel p { max-width: 490px; margin: 0; color: var(--muted); font-size: .9rem; }
-    .contact-actions { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-    .contact-link { display: inline-flex; align-items: center; gap: 12px; color: #e7edf6; font-size: .88rem; transition: color .25s; }
-    .contact-link:hover { color: var(--lime); }
-    .contact-link svg { width: 17px; height: 17px; color: var(--lime); }
-    footer { display: flex; justify-content: space-between; gap: 18px; align-items: center; padding: 28px 0 36px; color: var(--subtle); font: .66rem "IBM Plex Mono", monospace; }
-    .footer-links { display: flex; gap: 18px; }
-    .footer-links a:hover { color: var(--lime); }
-    .back-top { position: fixed; z-index: 30; right: 22px; bottom: 22px; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid var(--line-strong); border-radius: 14px; color: var(--text); background: rgba(17,24,38,.84); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transform: translateY(10px); transition: .3s var(--ease); cursor: pointer; }
-    .back-top.show { opacity: 1; visibility: visible; transform: none; }
-    .back-top:hover { color: var(--lime); border-color: var(--lime); }
-    .back-top svg { width: 18px; height: 18px; }
+    /* ==========================================================================
+       3. FLOATING GLASSMORPHIC STUDIO HEADER
+       ========================================================================== */
+    .studio-header-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      padding: 0.75rem clamp(0.85rem, 3vw, 2.2rem) 0;
+    }
 
-    /* Motion */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-    .reveal.in-view { opacity: 1; transform: none; }
-    .reveal.delay-1 { transition-delay: .08s; }
-    .reveal.delay-2 { transition-delay: .16s; }
-    .reveal.delay-3 { transition-delay: .24s; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(196,244,107,.5); } 70% { box-shadow: 0 0 0 8px rgba(196,244,107,0); } 100% { box-shadow: 0 0 0 0 rgba(196,244,107,0); } }
-    @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
-    @keyframes slow-rotate { to { transform: rotate(360deg); } }
-    @keyframes draw-line { to { stroke-dashoffset: 0; } }
-    @keyframes fade-in { to { opacity: 1; } }
+    .studio-header {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 56px;
+      background: rgba(11, 13, 18, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.75rem 0 1.15rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
 
-    /* Responsive */
-    @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr  minmax(300px,.8fr); gap: 28px; }
-      .orbit { width: 410px; height: 410px; }
-      .skill-grid { grid-template-columns: repeat(2,1fr); }
-      .learning-layout { grid-template-columns: 1fr; }
-      .lab-workspace { grid-template-columns:1fr; }
-      .lab-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end; }
-      .lab-run { grid-column:1 / -1; }
+    .build-progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+      box-shadow: 0 0 10px var(--accent-glow);
+      transition: width 0.25s ease;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+    }
+    .brand-mark span { color: var(--accent); transition: color 0.3s ease; }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--hairline);
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+    .status-chip .s-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34D399;
+    }
+    .status-chip.building .s-dot {
+      background: var(--accent);
+      animation: pulseBeacon 0.9s infinite;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--hairline);
+      padding: 0.2rem;
+      border-radius: 999px;
+    }
+
+    .nav-pills a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.34rem 0.82rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    .nav-pills a:hover { color: var(--text); }
+    .nav-pills a.active {
+      background: var(--surface-hover);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .swatch-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.48rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      margin-right: 0.15rem;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+    .swatch-dot:hover { transform: scale(1.25); }
+    .swatch-dot.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 3.5px #fff;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.38rem 0.66rem;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: #050608;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1160px) {
+      .status-chip { display: none; }
     }
     @media (max-width: 980px) {
-      .nav { height: 70px; }
-      .menu-toggle { display: grid; place-items: center; }
-      .nav-cta { display: none; }
-      .nav-links { position: absolute; top: 70px; left: 0; right: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 16px; border-bottom: 1px solid var(--line); background: rgba(8,11,18,.96); backdrop-filter: blur(18px); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .25s var(--ease); }
-      .nav-links.open { opacity: 1; visibility: visible; transform: none; }
-      .nav-links a { padding: 12px 4px; border-bottom: 1px solid rgba(177,196,224,.08); }
-      .nav-links a:last-child { border-bottom: 0; }
-      .nav-links a::after { display: none; }
+      .nav-pills { display: none; }
     }
-    @media (max-width: 760px) {
-      .wrap { width: min(var(--max), calc(100% - 36px)); }
-      .nav { height: 70px; }
-      .menu-toggle { display: grid; place-items: center; }
-      .nav-cta { display: none; }
-      .nav-links { position: absolute; top: 70px; left: 0; right: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 16px; border-bottom: 1px solid var(--line); background: rgba(8,11,18,.96); backdrop-filter: blur(18px); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .25s var(--ease); }
-      .nav-links.open { opacity: 1; visibility: visible; transform: none; }
-      .nav-links a { padding: 12px 4px; border-bottom: 1px solid rgba(177,196,224,.08); }
-      .nav-links a:last-child { border-bottom: 0; }
-      .nav-links a::after { display: none; }
-      .hero { min-height: auto; grid-template-columns: 1fr; padding-block: 76px 80px; }
-      h1 { max-width: 660px; font-size: clamp(3.4rem, 12vw, 5.5rem); }
-      .hero-visual { min-height: 440px; margin-top: 8px; }
-      .visual-card { width: min(100%, 460px); transform: none; }
-      .orbit { width: min(95vw, 430px); height: min(95vw, 430px); }
-      section { padding: 78px 0; }
-      .section-heading { display: block; margin-bottom: 30px; }
-      .section-intro { margin-top: 15px; }
-      .about-grid, .contact-panel { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .contact-actions { margin-top: 5px; }
+    @media (max-width: 680px) {
+      .swatch-strip, .hide-sm { display: none; }
+      .studio-header { padding: 0 0.6rem 0 0.9rem; }
     }
-    @media (max-width: 520px) {
-      .wrap { width: calc(100% - 30px); }
-      .hero { padding-top: 60px; }
-      h1 { font-size: clamp(3.05rem, 15vw, 4.4rem); }
-      .hero-actions { align-items: stretch; flex-direction: column; }
-      .hero-actions .btn { width: 100%; }
-      .hero-footnote { margin-top: 30px; font-size: .6rem; }
-      .hero-visual { min-height: 380px; }
-      .visual-card { padding: 17px; border-radius: 20px; }
-      .chart { height: 142px; }
-      .visual-metric { padding: 9px 7px; }
-      .visual-metric strong { font-size: 1rem; }
-      .visual-metric span { font-size: .52rem; }
-      .float-note { font-size: .57rem; }
-      .float-note.one { top: 10px; right: -3px; }
-      .float-note.two { bottom: 15px; left: -4px; }
-      .orbit { width: 95vw; height: 95vw; }
-      .stats-grid { gap: 9px; }
-      .stat-card { min-height: 120px; padding: 16px; }
-      .skill-grid { grid-template-columns: 1fr; }
-      .skill-card { min-height: auto; }
-      .project-card { min-height: 270px; padding: 22px; }
-      .lab-shell { padding:14px; border-radius:19px; }
-      .lab-topline { align-items:flex-start; flex-direction:column; }
-      .lab-note { text-align:left; }
-      .lab-tabs { display:grid; grid-template-columns:1fr; }
-      .lab-tab { justify-content:flex-start; }
-      .lab-experiment-heading { flex-direction:column; }
-      .lab-equation { white-space:normal; }
-      .lab-controls { grid-template-columns:1fr; padding:15px; }
-      .lab-run { grid-column:auto; }
-      .lab-canvas { height:245px; }
-      .lab-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .certificate { padding: 14px; gap: 8px; }
-      .certificate h3 { font-size: .82rem; }
-      .certificate p { font-size: .66rem; }
-      .certificate-status { font-size: .52rem; }
-      .journey-item { grid-template-columns: 1fr; gap: 9px; padding-bottom: 26px; }
-      .contact-panel { padding: 25px 21px; }
-      .contact-panel h2 { font-size: 2.5rem; }
-      footer { align-items: flex-start; flex-direction: column; }
+
+    /* ==========================================================================
+       4. FLOATING FIGMA COLOR & THEME INSPECTOR (MID-BUILD SHOWCASE)
+       ========================================================================== */
+    .figma-inspector {
+      position: fixed;
+      top: 84px;
+      right: clamp(1rem, 3vw, 2.4rem);
+      width: 248px;
+      background: rgba(11, 13, 18, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      z-index: 8750;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      transform: translateY(-10px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
-      .chart-line { stroke-dashoffset: 0; }
-      .chart-area { opacity: 1; }
+    .figma-inspector.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
-  </style>
-</head>
-<body>
-  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
-  <header class="site-header" id="siteHeader">
-    <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="Shivam Malik home">
-        <span class="brand-mark">SM</span><span class="brand-name">SHIVAM<span>.</span></span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#research-lab">Research Lab</a>
-        <a href="#quant-projects">Quant Projects</a>
-        <a href="#learning">Learning</a>
-        <a href="#journey">Journey</a>
-      </nav>
-      <a class="nav-cta" href="#contact">Let's connect ↗</a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </header>
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.65rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .inspector-swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .insp-swatch {
+      height: 30px;
+      border-radius: 7px;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .insp-swatch.active {
+      border-color: #fff;
+      transform: scale(1.06);
+    }
+    .inspector-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.36rem 0.55rem;
+      border-radius: 6px;
+    }
 
-  <main>
-    <section class="hero wrap" id="home" style="border:0;">
-      <div class="hero-copy">
-        <div class="status-pill reveal"><span class="status-dot"></span> PORTFOLIO · PYTHON & QUANTITATIVE WORK</div>
-        <h1 class="reveal delay-1">Curious by nature.<br><span class="line-muted">Driven by</span><br><span class="gradient-text">the numbers.</span></h1>
-        <p class="hero-lede reveal delay-2">I'm <strong>Shivam Malik</strong> — a B.Sc. graduate in Physics, Statistics & Mathematics, building practical Python projects at the intersection of statistical thinking, mathematical modelling and technology.</p>
-        <div class="hero-actions reveal delay-3">
-          <a class="btn btn-primary" href="#projects">Explore my projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          <a class="btn btn-ghost" href="https://github.com/shivamquantlab" target="_blank" rel="noopener noreferrer">Visit GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a>
-        </div>
-        <div class="hero-footnote reveal delay-3">STATISTICS · PYTHON · APPLIED MATHEMATICS</div>
-      </div>
+    /* ==========================================================================
+       5. LAYOUT, TYPOGRAPHY & SPOTLIGHT CARDS
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 10;
+    }
 
-      <div class="hero-visual reveal delay-2" aria-label="Animated quantitative data visualization">
-        <div class="visual-glow"></div>
-        <div class="orbit"></div>
-        <div class="float-note one">μ = 0.00&nbsp; / &nbsp;σ = 1.00</div>
-        <div class="float-note two">VISUAL · CONCEPT</div>
-        <div class="visual-card">
-          <div class="visual-card-top"><span>QUANTITATIVE LAB / 001</span><span class="window-dots"><i></i><i></i><i></i></span></div>
-          <div class="visual-kicker">A VISUAL STUDY OF DATA</div>
-          <h2 class="visual-title">Patterns in randomness.</h2>
-          <div class="chart" aria-hidden="true">
-            <div class="chart-grid"></div>
-            <svg viewBox="0 0 390 172" preserveAspectRatio="none">
-              <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#70e1d6" stop-opacity=".3"/><stop offset="1" stop-color="#70e1d6" stop-opacity="0"/></linearGradient><linearGradient id="chartStroke" x1="0" x2="1"><stop offset="0" stop-color="#c4f46b"/><stop offset=".55" stop-color="#70e1d6"/><stop offset="1" stop-color="#8aa7ff"/></linearGradient></defs>
-              <path class="chart-area" d="M0 143 C20 139 26 129 44 132 S72 145 88 122 S112 94 130 111 S154 134 174 101 S205 71 222 88 S250 119 270 77 S299 53 315 66 S347 83 361 43 S382 34 390 22 L390 172 L0 172Z" fill="url(#chartFill)"/>
-              <path class="chart-line" d="M0 143 C20 139 26 129 44 132 S72 145 88 122 S112 94 130 111 S154 134 174 101 S205 71 222 88 S250 119 270 77 S299 53 315 66 S347 83 361 43 S382 34 390 22" fill="none" stroke="url(#chartStroke)" stroke-width="2.7" stroke-linecap="round"/>
-              <circle cx="361" cy="43" r="4" fill="#c4f46b"><animate attributeName="r" values="3;6;3" dur="2.4s" repeatCount="indefinite"/></circle>
-            </svg>
-          </div>
-          <div class="visual-metrics">
-            <div class="visual-metric"><strong>17</strong><span>Public repos</span></div>
-            <div class="visual-metric"><strong>03</strong><span>Certificates</span></div>
-            <div class="visual-metric"><strong>2024</strong><span>Graduate</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(1.15rem, 3.8vw, 2.75rem);
+    }
 
-    <section id="about">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><div class="eyebrow">01 / THE PERSON BEHIND THE PROJECTS</div><h2 class="section-title">A little about me.</h2></div>
-          <p class="section-intro">A quantitative academic foundation, a practical learning mindset, and a growing body of Python work.</p>
-        </div>
-        <div class="about-grid">
-          <article class="glass-panel about-copy reveal">
-            <div class="eyebrow">PROFILE</div>
-            <p>I hold a <strong>B.Sc. in Physics, Statistics & Mathematics</strong>. My academic background taught me to approach problems through models, evidence and logical reasoning.</p>
-            <p>I'm now turning that foundation into practical work with <strong>Python, statistical simulations and quantitative algorithms</strong>. I prefer understanding how something works and implementing the core idea rather than treating code as a black box.</p>
-            <div class="tag-list"><span class="tag">Analytical thinking</span><span class="tag">Learning by building</span><span class="tag">Problem solving</span><span class="tag">Research mindset</span></div>
-          </article>
-          <div class="stats-grid reveal delay-1">
-            <div class="stat-card"><span class="stat-accent">01 / EDUCATION</span><strong>6.86</strong><span>B.Sc. CGPA</span></div>
-            <div class="stat-card"><span class="stat-accent">02 / PROJECTS</span><strong>17</strong><span>Public GitHub repositories</span></div>
-            <div class="stat-card"><span class="stat-accent">03 / LEARNING</span><strong>03</strong><span>Completed Stepik certificates</span></div>
-            <div class="stat-card"><span class="stat-accent">04 / GRADUATION</span><strong>2024</strong><span>Bachelor's degree</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    section {
+      padding: clamp(4.2rem, 8vw, 7rem) 0;
+      position: relative;
+    }
 
-    <section id="skills">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><div class="eyebrow">02 / WHAT I WORK WITH</div><h2 class="section-title">Tools & foundations.</h2></div>
-          <p class="section-intro">A developing technical toolkit, grounded in mathematics and strengthened through hands-on projects.</p>
-        </div>
-        <div class="skill-grid">
-          <article class="glass-panel skill-card reveal">
-            <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h17M7 15l4-5 3 2 6-7"/><path d="M16 5h4v4"/></svg></div>
-            <h3>Statistics & Probability</h3><p>Statistical reasoning, probability distributions, sampling concepts and simulation-based exploration.</p><div class="skill-footer">MATHEMATICAL FOUNDATION</div>
-          </article>
-          <article class="glass-panel skill-card reveal delay-1">
-            <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></div>
-            <h3>Python Development</h3><p>Python programming, notebook-based experimentation and implementing mathematical ideas in code.</p><div class="skill-footer">PYTHON · JUPYTER · GOOGLE COLAB</div>
-          </article>
-          <article class="glass-panel skill-card reveal delay-2">
-            <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></svg></div>
-            <h3>Quantitative Computing</h3><p>Central limit theorem experiments, Monte Carlo methods and probability distribution implementations.</p><div class="skill-footer">SIMULATION · MODELLING · ALGORITHMS</div>
-          </article>
-          <article class="glass-panel skill-card reveal">
-            <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M7 15l3-4 3 2 5-7"/><circle cx="18" cy="6" r="1.5"/></svg></div>
-            <h3>Data Analysis</h3><p>Working with structured datasets, statistical indicators and clear, evidence-led interpretation.</p><div class="skill-footer">DATA · ANALYSIS · VISUAL THINKING</div>
-          </article>
-          <article class="glass-panel skill-card reveal delay-1">
-            <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3 12l5 7M16 5l5 7-5 7M14 3l-4 18"/></svg></div>
-            <h3>Version Control</h3><p>Maintaining public repositories, documenting projects and building a consistent development workflow.</p><div class="skill-footer">GIT · GITHUB</div>
-          </article>
-          <article class="glass-panel skill-card reveal delay-2">
-            <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h3"/></svg></div>
-            <h3>Communication & Creativity</h3><p>Three years of teaching experience and two years of video editing experience.</p><div class="skill-footer">TEACHING · EXPLANATION · VIDEO EDITING</div>
-          </article>
-        </div>
-      </div>
-    </section>
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+      transition: color 0.3s ease;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 16px;
+      height: 1px;
+      background: var(--accent);
+    }
 
-    <section id="projects">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><div class="eyebrow">03 / SELECTED WORK</div><h2 class="section-title">Built, tested, published.</h2></div>
-          <p class="section-intro">A selection from my 17 public repositories, including 11 quantitative research projects and earlier statistical computing work.</p>
-        </div>
-        <div class="projects-grid">
-          <article class="project-card reveal" style="--project-glow:rgba(196,244,107,.2)">
-            <div class="project-top"><span class="project-number">PROJECT / 001</span><span class="project-type">STATISTICS · PYTHON</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Central Limit Theorem Simulator</h3>
-            <p>A notebook-based exploration of the Central Limit Theorem and the behaviour of sampling distributions.</p>
-            <div class="project-bottom"><span class="project-stack">JUPYTER NOTEBOOK</span><a class="project-link" href="https://github.com/shivamquantlab/central-limit-theorem-simulator" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal delay-1" style="--project-glow:rgba(112,225,214,.2)">
-            <div class="project-top"><span class="project-number">PROJECT / 002</span><span class="project-type">SIMULATION · PYTHON</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
-            <h3>Monte Carlo Simulation Engine</h3>
-            <p>A simulation-focused project using repeated random sampling to explore numerical and probabilistic problems.</p>
-            <div class="project-bottom"><span class="project-stack">JUPYTER NOTEBOOK</span><a class="project-link" href="https://github.com/shivamquantlab/monte-carlo-simulation-engine" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(138,167,255,.2)">
-            <div class="project-top"><span class="project-number">PROJECT / 003</span><span class="project-type">PROBABILITY · PYTHON</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 17c1-1 2-5 4-5s2 4 4 4 3-8 6-9"/><path d="M5 17c2-5 4-10 7-10 4 0 5 5 7 10" opacity=".55"/></svg></div>
-            <h3>Probability Distributions Engine</h3>
-            <p>From-scratch theoretical PDF/PMF implementations for Normal, Binomial and Poisson probability models.</p>
-            <div class="project-bottom"><span class="project-stack">JUPYTER NOTEBOOK</span><a class="project-link" href="https://github.com/shivamquantlab/probability-distributions-engine" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal delay-1" style="--project-glow:rgba(196,244,107,.13)">
-            <div class="project-top"><span class="project-number">PROJECT / 004</span><span class="project-type">DATA ANALYSIS · PYTHON</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h17"/><rect x="7" y="11" width="3" height="5" rx=".5"/><rect x="12" y="8" width="3" height="8" rx=".5"/><rect x="17" y="5" width="3" height="11" rx=".5"/></svg></div>
-            <h3>Student Performance Analysis</h3>
-            <p>A first Python statistical data-analysis project examining multi-subject indicators and score distributions.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON</span><a class="project-link" href="https://github.com/shivamquantlab/student-performance-analysis" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-        </div>
-        <div class="all-projects reveal"><a class="btn btn-ghost" href="https://github.com/shivamquantlab?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all 17 public repositories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-      </div>
-    </section>
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: clamp(2.2rem, 4.5vw, 3.5rem);
+      flex-wrap: wrap;
+    }
 
+    .display-h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.35rem, 5vw, 3.9rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
 
-    <section id="research-lab">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><div class="eyebrow">04 / INTERACTIVE QUANTITATIVE LAB</div><h2 class="section-title">Experiment. Observe. Understand.</h2></div>
-          <p class="section-intro">Small, reproducible browser experiments that connect probability theory with numerical evidence. Adjust the parameters and run the simulations yourself.</p>
-        </div>
-        <div class="lab-shell reveal">
-          <div class="lab-topline"><span class="lab-live">LOCAL SIMULATION · READY</span><span class="lab-note">NO DATA UPLOAD · RUNS IN YOUR BROWSER</span></div>
-          <div class="lab-tabs" role="tablist" aria-label="Quantitative experiments">
-            <button class="lab-tab" id="labTabClt" type="button" role="tab" aria-selected="true" aria-controls="labClt"><span>01</span> Central Limit Theorem</button>
-            <button class="lab-tab" id="labTabPi" type="button" role="tab" aria-selected="false" aria-controls="labPi"><span>02</span> Monte Carlo π</button>
-            <button class="lab-tab" id="labTabDist" type="button" role="tab" aria-selected="false" aria-controls="labDist"><span>03</span> Distribution Explorer</button>
-          </div>
+    .serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 0.005em;
+      transition: color 0.3s ease;
+    }
 
-          <div class="lab-experiment active" id="labClt" role="tabpanel" aria-labelledby="labTabClt">
-            <div class="lab-experiment-heading">
-              <div><h3>Watch sample means become more predictable.</h3><p>Draw repeated random samples from a selected population, calculate each sample mean, and compare the resulting histogram with the normal approximation predicted by the Central Limit Theorem.</p></div>
-              <div class="lab-equation">SE = σ / √n</div>
-            </div>
-            <div class="lab-workspace">
-              <div class="lab-controls">
-                <div class="lab-control"><label for="cltPopulation">Population model</label><select id="cltPopulation"><option value="uniform">Uniform (−√3, +√3)</option><option value="exponential">Exponential (λ = 1)</option><option value="bernoulli">Bernoulli (p = 0.30)</option></select><p class="lab-help">Each population is parameterized to have a known mean and standard deviation.</p></div>
-                <div class="lab-control"><div class="lab-label-row"><label for="cltN">Sample size (n)</label><output id="cltNOut" for="cltN"> n = 20</output></div><input id="cltN" type="range" min="2" max="100" step="1" value="20"><p class="lab-help">Number of observations in each sample.</p></div>
-                <div class="lab-control"><div class="lab-label-row"><label for="cltReps">Repeated samples</label><output id="cltRepsOut" for="cltReps">1,500</output></div><input id="cltReps" type="range" min="200" max="4000" step="100" value="1500"><p class="lab-help">More repetitions make the histogram smoother.</p></div>
-                <button class="lab-run" id="runClt" type="button">Run sampling experiment ↗</button>
-              </div>
-              <div class="lab-visual">
-                <div class="lab-visual-top"><strong>EMPIRICAL SAMPLING DISTRIBUTION</strong><span id="cltChartCaption">1,500 sample means · n = 20</span></div>
-                <div class="lab-canvas-wrap"><canvas class="lab-canvas" id="cltCanvas" aria-label="Histogram of sample means with a normal approximation overlay"></canvas></div>
-                <div class="lab-legend"><span><i></i> Empirical histogram</span><span><i class="legend-line"></i> Normal approximation</span></div>
-                <div class="lab-stats">
-                  <div class="lab-stat"><strong id="cltMean">—</strong><span>Empirical mean</span></div>
-                  <div class="lab-stat"><strong id="cltSd">—</strong><span>Empirical SD</span></div>
-                  <div class="lab-stat"><strong id="cltSe">—</strong><span>Theoretical SE</span></div>
-                  <div class="lab-stat"><strong id="cltNStat">—</strong><span>Sample size</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="lab-foot"><b>INTERPRETATION</b><span>The CLT describes the distribution of <strong>sample means</strong>, not the raw population. As <span class="lab-inline">n</span> increases, the normal approximation often improves while the standard error decreases. The rate and conditions depend on the population.</span></div>
-          </div>
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 420px;
+      line-height: 1.65;
+    }
 
-          <div class="lab-experiment" id="labPi" role="tabpanel" aria-labelledby="labTabPi" hidden>
-            <div class="lab-experiment-heading">
-              <div><h3>Estimate π using random points.</h3><p>Sample points uniformly from a unit square and count how many fall inside the quarter circle. The area ratio gives an estimate of π. More points generally reduce sampling noise.</p></div>
-              <div class="lab-equation">π ≈ 4 × (inside / total)</div>
-            </div>
-            <div class="lab-workspace">
-              <div class="lab-controls">
-                <div class="lab-control"><div class="lab-label-row"><label for="piPoints">Random points</label><output id="piPointsOut" for="piPoints">5,000</output></div><input id="piPoints" type="range" min="500" max="20000" step="500" value="5000"><p class="lab-help">The simulation counts every point; the plot displays a representative subset for smooth rendering.</p></div>
-                <div class="lab-control"><label>Geometry</label><p class="lab-help">A quarter circle of radius 1 is inscribed in a unit square. Its area is π/4, while the square's area is 1.</p></div>
-                <button class="lab-run" id="runPi" type="button">Generate random points ↗</button>
-              </div>
-              <div class="lab-visual">
-                <div class="lab-visual-top"><strong>MONTE CARLO POINT CLOUD</strong><span id="piChartCaption">5,000 trials</span></div>
-                <div class="lab-canvas-wrap"><canvas class="lab-canvas" id="piCanvas" aria-label="Random points inside and outside a quarter circle"></canvas></div>
-                <div class="lab-legend"><span><i></i> Inside quarter circle</span><span><i style="background:#8aa7ff"></i> Outside quarter circle</span></div>
-                <div class="lab-stats">
-                  <div class="lab-stat"><strong id="piEstimate">—</strong><span>Estimated π</span></div>
-                  <div class="lab-stat"><strong id="piError">—</strong><span>Absolute error</span></div>
-                  <div class="lab-stat"><strong id="piInside">—</strong><span>Points inside</span></div>
-                  <div class="lab-stat"><strong id="piTrials">—</strong><span>Total trials</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="lab-foot"><b>INTERPRETATION</b><span>This is a stochastic estimator, not an exact calculation. A single run can over- or under-estimate π. Compare runs at different sample sizes; the error does not have to decrease monotonically every time.</span></div>
-          </div>
+    /* Spotlight & Micro-Tilt Card */
+    .studio-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-studio);
+      overflow: hidden;
+      transition: border-color 0.28s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      transform-style: preserve-3d;
+    }
+    .studio-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, -400px) var(--my, -400px),
+        rgba(var(--accent-rgb), 0.11),
+        transparent 58%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .studio-card:hover::before { opacity: 1; }
+    .studio-card:hover { border-color: var(--accent-border); }
+    .studio-card > * { position: relative; z-index: 2; }
 
-          <div class="lab-experiment" id="labDist" role="tabpanel" aria-labelledby="labTabDist" hidden>
-            <div class="lab-experiment-heading">
-              <div><h3>Explore probability models.</h3><p>Change distribution parameters and inspect the resulting probability density or probability mass. Continuous Normal uses a density curve; Binomial and Poisson use discrete probability bars.</p></div>
-              <div class="lab-equation">PDF / PMF</div>
-            </div>
-            <div class="lab-workspace">
-              <div class="lab-controls">
-                <div class="lab-control"><label for="distType">Distribution</label><select id="distType"><option value="normal">Normal (continuous)</option><option value="binomial">Binomial (discrete)</option><option value="poisson">Poisson (discrete)</option></select></div>
-                <div class="lab-control"><div class="lab-label-row"><label id="distALabel" for="distA">Mean (μ)</label><output id="distAOut" for="distA">0.0</output></div><input id="distA" type="range" min="-3" max="3" step="0.1" value="0"></div>
-                <div class="lab-control" id="distBControl"><div class="lab-label-row"><label id="distBLabel" for="distB">Standard deviation (σ)</label><output id="distBOut" for="distB">1.0</output></div><input id="distB" type="range" min="0.3" max="2.5" step="0.1" value="1"></div>
-                <p class="lab-help" id="distHelp">The Normal distribution is symmetric around μ; σ controls its spread.</p>
-                <button class="lab-run" id="runDist" type="button">Update distribution ↗</button>
-              </div>
-              <div class="lab-visual">
-                <div class="lab-visual-top"><strong id="distChartTitle">NORMAL PROBABILITY DENSITY</strong><span id="distChartCaption">μ = 0.0 · σ = 1.0</span></div>
-                <div class="lab-canvas-wrap"><canvas class="lab-canvas" id="distCanvas" aria-label="Probability distribution chart"></canvas></div>
-                <div class="lab-legend"><span><i></i> Probability model</span></div>
-                <div class="lab-stats">
-                  <div class="lab-stat"><strong id="distMean">0.00</strong><span>Theoretical mean</span></div>
-                  <div class="lab-stat"><strong id="distVariance">1.00</strong><span>Theoretical variance</span></div>
-                  <div class="lab-stat"><strong id="distKind">PDF</strong><span>Model type</span></div>
-                  <div class="lab-stat"><strong id="distSupport">ℝ</strong><span>Support</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="lab-foot"><b>INTERPRETATION</b><span>A probability density value is not the probability at a single point. For a continuous variable, probabilities are areas over intervals. For discrete models, each bar represents the probability of that exact count.</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    /* Magnetic Buttons */
+    .btn-primary {
+      background: var(--accent);
+      color: #050608;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.82rem 1.5rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.24);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 12px 32px var(--accent-glow);
+    }
 
-    <section id="quant-projects">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><div class="eyebrow">05 / 11 QUANTITATIVE RESEARCH PROJECTS</div><h2 class="section-title">Research, built to be reproduced.</h2></div>
-          <p class="section-intro">Eleven independently installable Python projects document their methods, assumptions, limitations, and validation. Trading research uses synthetic data; the point-in-time example uses hand-authored records.</p>
-        </div>
-        <div class="projects-grid">
-          <article class="project-card reveal" style="--project-glow:rgba(196,244,107,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 001</span><span class="project-type">DATA · POINT-IN-TIME</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Point-in-Time Market Data</h3>
-            <p>Bitemporal snapshots preserve the difference between when an observation applies and when it became known.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/point-in-time-market-data" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(112,225,214,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 002</span><span class="project-type">STATISTICS · RISK</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Returns Analytics</h3>
-            <p>Compounded returns, annualized risk, and drawdowns are computed from a reproducible synthetic price path.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/returns-analytics" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(183,147,255,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 003</span><span class="project-type">TIME SERIES · RISK</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Volatility Forecasting</h3>
-            <p>Lagged EWMA volatility forecasts make information timing, annualization, and forecast evaluation explicit.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/volatility-forecasting" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(255,178,102,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 004</span><span class="project-type">CROSS-SECTIONAL · DATA</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Factor Research</h3>
-            <p>Cross-sectional sorts and long-short spreads are formed from a reproducible synthetic panel.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/factor-research" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(255,126,145,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 005</span><span class="project-type">OPTIMIZATION · RISK</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Portfolio Construction</h3>
-            <p>Long-only minimum-variance weights use a checked covariance estimate and a separate evaluation sample.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/portfolio-construction" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(196,244,107,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 006</span><span class="project-type">BACKTESTING · COSTS</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Event-Driven Backtesting</h3>
-            <p>An event loop separates signal timing from next-period fills and records the modeled transaction costs.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/event-driven-backtesting" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(112,225,214,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 007</span><span class="project-type">SIGNALS · TIME SERIES</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Time-Series Momentum</h3>
-            <p>Lagged trend signals are evaluated against subsequent synthetic returns with an explicit cost scenario.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/time-series-momentum" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(183,147,255,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 008</span><span class="project-type">SPREADS · TIME SERIES</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Pairs Trading</h3>
-            <p>The hedge ratio is estimated in the formation window, then spread signals are evaluated on a held-out period.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/pairs-trading" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(255,178,102,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 009</span><span class="project-type">DERIVATIVES · NUMERICS</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Options Analytics</h3>
-            <p>European Black–Scholes prices, Greeks, and implied volatility are computed under documented model assumptions.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/options-analytics" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(255,126,145,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 010</span><span class="project-type">RISK · VALIDATION</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Tail-Risk Validation</h3>
-            <p>Walk-forward VaR and Expected Shortfall forecasts are checked against subsequent synthetic losses and exceptions.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/tail-risk-validation" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-          <article class="project-card reveal" style="--project-glow:rgba(112,225,214,.2)">
-            <div class="project-top"><span class="project-number">QUANT / 011</span><span class="project-type">EXECUTION · COSTS</span></div>
-            <div class="project-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M5 16c2-1 2-8 5-8s3 7 5 7 3-8 6-9"/><path d="M5 5v14"/></svg></div>
-            <h3>Execution Costs</h3>
-            <p>One-way estimates separate half-spread, commission, and participation-based square-root market impact.</p>
-            <div class="project-bottom"><span class="project-stack">PYTHON · NUMPY · MATPLOTLIB</span><a class="project-link" href="https://github.com/shivamquantlab/execution-costs" target="_blank" rel="noopener noreferrer">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-          </article>
-        </div>
-        <aside class="research-disclaimer" aria-label="Research data disclaimer">
-          <span class="research-disclaimer-label">DATA &amp; PERFORMANCE NOTE</span>
-          <p>Trading research uses synthetic data only. The point-in-time example uses hand-authored records. These demonstrations are not real market results and provide no evidence of real investment returns.</p>
-        </aside>
-      </div>
-    </section>
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.82rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
 
-    <section id="learning">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><div class="eyebrow">06 / CONTINUOUS LEARNING</div><h2 class="section-title">Learning with intent.</h2></div>
-          <p class="section-intro">Courses are a foundation. The next step is applying each concept in documented, working projects.</p>
-        </div>
-        <div class="learning-layout">
-          <article class="glass-panel learning-note reveal">
-            <div class="eyebrow">CURRENT DIRECTION</div>
-            <h3>From mathematical foundations to applied machine learning.</h3>
-            <p>I'm building on Python and statistics while exploring data science, machine learning and stronger software development practices.</p>
-            <div class="learning-stack"><span class="tag">Python</span><span class="tag">Statistics</span><span class="tag">Data Science</span><span class="tag">Machine Learning</span><span class="tag">Quantitative Research</span></div>
-          </article>
-          <div class="certificate-list reveal delay-1">
-            <a class="certificate" href="https://stepik.org/users/1427768870/certificates" target="_blank" rel="noopener noreferrer">
-              <div class="certificate-main"><span class="certificate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l5 5v13H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path d="M15 3v6h5M8 14h8M8 17h6"/></svg></span><div><h3>Python Generation — Advanced</h3><p>Stepik · 100% completed · With distinction</p></div></div>
-              <div class="certificate-status">COMPLETED<span>STEPik ↗</span></div>
-            </a>
-            <a class="certificate" href="https://stepik.org/users/1427768870/certificates" target="_blank" rel="noopener noreferrer">
-              <div class="certificate-main"><span class="certificate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h17M7 15l3-4 3 2 5-7"/></svg></span><div><h3>Basics of Statistics</h3><p>Stepik · 100% completed · With distinction</p></div></div>
-              <div class="certificate-status">COMPLETED<span>STEPik ↗</span></div>
-            </a>
-            <a class="certificate" href="https://stepik.org/users/1427768870/certificates" target="_blank" rel="noopener noreferrer">
-              <div class="certificate-main"><span class="certificate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><div><h3>Python Generation — Beginner</h3><p>Stepik · 100% completed · With distinction</p></div></div>
-              <div class="certificate-status">COMPLETED<span>STEPik ↗</span></div>
-            </a>
-            <div class="certificate" style="border-style:dashed; background:rgba(17,24,38,.36)">
-              <div class="certificate-main"><span class="certificate-icon" style="color:var(--blue);border-color:rgba(138,167,255,.2);background:rgba(138,167,255,.07)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span><div><h3>Next: Data Science & Machine Learning</h3><p>Current learning roadmap · In progress / planned</p></div></div>
-              <div class="certificate-status" style="color:var(--blue)">NEXT UP<span>2026 — 2027</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    /* ==========================================================================
+       6. SELF-BUILDING FIGMA WIREFRAME SYSTEM
+       ========================================================================== */
+    .build-target { position: relative; }
 
-    <section id="journey">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><div class="eyebrow">07 / BACKGROUND</div><h2 class="section-title">The journey so far.</h2></div>
-          <p class="section-intro">A mix of quantitative education, teaching, creative work and independent technical learning.</p>
-        </div>
-        <div class="glass-panel" style="padding:30px clamp(22px,4vw,42px)">
-          <div class="journey">
-            <article class="journey-item reveal"><div class="journey-date">2021 — 2024</div><div class="journey-content"><h3>B.Sc. — Physics, Statistics & Mathematics</h3><p>Completed bachelor's degree with a CGPA of 6.86, building a foundation in quantitative reasoning and mathematical methods.</p></div></article>
-            <article class="journey-item reveal"><div class="journey-date">3 YEARS</div><div class="journey-content"><h3>Teaching Experience</h3><p>Developed communication, explanation and learner-support skills through three years of teaching experience.</p></div></article>
-            <article class="journey-item reveal"><div class="journey-date">2 YEARS</div><div class="journey-content"><h3>Video Editing</h3><p>Built creative production and client-brief execution experience through two years of video editing.</p></div></article>
-            <article class="journey-item reveal"><div class="journey-date">6 MONTHS</div><div class="journey-content"><h3>Computer Applications</h3><p>Completed a six-month computer applications course.</p></div></article>
-            <article class="journey-item reveal"><div class="journey-date">2026 — NOW</div><div class="journey-content"><h3>Independent Python & Quantitative Projects</h3><p>Publishing statistical simulations and data-focused Python projects on GitHub while preparing for more advanced Data Science and Machine Learning work.</p></div></article>
-          </div>
-        </div>
-      </div>
-    </section>
+    .build-target[data-build-state="idle"] > *:not(.figma-frame) { opacity: 0; }
 
-    <section id="contact">
-      <div class="wrap">
-        <div class="contact-panel reveal">
-          <div><div class="eyebrow">08 / GET IN TOUCH</div><h2>Let's make something meaningful with data.</h2><p>Open to learning opportunities, technical collaboration and conversations around Python, statistics and quantitative problem-solving.</p></div>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:shivammfreestyler@gmail.com">Email me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg></a>
-            <a class="contact-link" href="https://github.com/shivamquantlab" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.22-5.08 5.49.4.35.76 1.02.76 2.06v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>github.com/shivamquantlab ↗</a>
-            <a class="contact-link" href="https://stepik.org/users/1427768870/certificates" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>View Stepik certificates ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+    .build-target[data-build-state="wireframe"] > *:not(.figma-frame) {
+      opacity: 0.14;
+      filter: blur(1.5px);
+      transition: opacity 0.32s ease, filter 0.32s ease;
+    }
 
-  <footer class="wrap">
-    <span>© <span id="year"></span> Shivam Malik · Built with curiosity.</span>
-    <div class="footer-links"><a href="https://github.com/shivamquantlab" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:shivammfreestyler@gmail.com">Email</a><a href="#home">Back to top ↑</a></div>
-  </footer>
-  <button class="back-top" id="backTop" aria-label="Back to top" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+    .build-target[data-build-state="building"] > *:not(.figma-frame),
+    .build-target[data-build-state="done"] > *:not(.figma-frame) {
+      opacity: 1;
+      filter: none;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
 
-  <script>
-    (() => {
-      const header = document.getElementById('siteHeader');
-      const progress = document.getElementById('topProgress');
-      const backTop = document.getElementById('backTop');
-      const menuToggle = document.getElementById('menuToggle');
-      const navLinks = document.getElementById('navLinks');
-      const navAnchors = [...document.querySelectorAll('.nav-links a')];
-      document.getElementById('year').textContent = new Date().getFullYear();
+    .figma-frame {
+      position: absolute;
+      inset: -5px;
+      border: 1px solid var(--accent);
+      background: rgba(var(--accent-rgb), 0.055);
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transform: scale(0.985);
+      border-radius: 8px;
+      transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-      const onScroll = () => {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const progressValue = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-        progress.style.width = `${progressValue}%`;
-        header.classList.toggle('scrolled', window.scrollY > 16);
-        backTop.classList.toggle('show', window.scrollY > 600);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+    .build-target[data-build-state="wireframe"] > .figma-frame,
+    .build-target[data-build-state="building"] > .figma-frame {
+      opacity: 1;
+      transform: scale(1);
+    }
 
-      menuToggle.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-      });
-      navAnchors.forEach(link => link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open menu');
-      }));
-      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    .build-target[data-build-state="done"] > .figma-frame {
+      opacity: 0;
+      transform: scale(1.012);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
 
-      const revealItems = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in-view');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-        revealItems.forEach(item => revealObserver.observe(item));
-      } else {
-        revealItems.forEach(item => item.classList.add('in-view'));
-      }
+    .fh {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      border: 1.5px solid var(--accent);
+      border-radius: 1.5px;
+    }
+    .fh.tl { top: -4px; left: -4px; }
+    .fh.tr { top: -4px; right: -4px; }
+    .fh.bl { bottom: -4px; left: -4px; }
+    .fh.br { bottom: -4px; right: -4px; }
 
-      const sections = [...document.querySelectorAll('main section[id]')];
-      if ('IntersectionObserver' in window) {
-        const sectionObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              navAnchors.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
-            }
-          });
-        }, { rootMargin: '-35% 0px -55% 0px' });
-        sections.forEach(section => sectionObserver.observe(section));
-      }
+    .figma-label {
+      position: absolute;
+      top: -21px;
+      left: 0;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
 
-
-      // Quantitative Research Lab — all simulations run locally in this browser.
-      const labTabs = [...document.querySelectorAll('.lab-tab')];
-      const labPanels = [...document.querySelectorAll('.lab-experiment')];
-      labTabs.forEach(tab => tab.addEventListener('click', () => {
-        labTabs.forEach(item => item.setAttribute('aria-selected', String(item === tab)));
-        labPanels.forEach(panel => {
-          const selected = panel.id === tab.getAttribute('aria-controls');
-          panel.classList.toggle('active', selected);
-          panel.hidden = !selected;
-        });
-        // Canvas dimensions are measured after the selected panel becomes visible.
-        requestAnimationFrame(() => {
-          if (tab.id === 'labTabClt') runCLT();
-          if (tab.id === 'labTabPi' && !piHasRun) runPi();
-          if (tab.id === 'labTabDist') runDistribution();
-        });
-      }));
-
-      const labNumber = value => Number(value).toLocaleString('en-US');
-      const labFmt = (value, digits = 3) => Number(value).toFixed(digits);
-      const labCanvas = (canvas, logicalHeight = 300) => {
-        if (!canvas) return null;
-        const rect = canvas.getBoundingClientRect();
-        const width = Math.max(280, Math.floor(rect.width));
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(logicalHeight * dpr);
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return { ctx, width, height: logicalHeight };
-      };
-      const labText = (ctx, text, x, y, color = '#718097', align = 'left') => {
-        ctx.fillStyle = color; ctx.font = '10px "IBM Plex Mono", monospace'; ctx.textAlign = align; ctx.fillText(text, x, y);
-      };
-      const labAxes = (ctx, width, height, yMax, xLabels = []) => {
-        const left = 48, right = width - 15, top = 18, bottom = height - 34;
-        ctx.strokeStyle = 'rgba(177,196,224,.12)'; ctx.lineWidth = 1;
-        ctx.fillStyle = '#718097'; ctx.font = '10px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
-        for (let i = 0; i <= 4; i++) {
-          const y = bottom - (bottom - top) * i / 4;
-          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
-          ctx.fillText((yMax * i / 4).toFixed(yMax < 2 ? 2 : 1), left - 9, y + 3);
-        }
-        if (xLabels.length) {
-          ctx.textAlign = 'center';
-          xLabels.forEach(item => ctx.fillText(item.label, left + (right - left) * item.position, bottom + 19));
-        }
-        return { left, right, top, bottom, plotW: right - left, plotH: bottom - top };
-      };
-
-      // CLT experiment
-      const cltPopulation = document.getElementById('cltPopulation');
-      const cltN = document.getElementById('cltN');
-      const cltReps = document.getElementById('cltReps');
-      let cltHasRun = false;
-      function populationSpec(type) {
-        if (type === 'exponential') return { mean: 1, sd: 1, sample: () => -Math.log(Math.max(1e-12, 1 - Math.random())) };
-        if (type === 'bernoulli') return { mean: .3, sd: Math.sqrt(.3 * .7), sample: () => Math.random() < .3 ? 1 : 0 };
-        return { mean: 0, sd: 1, sample: () => (Math.random() * 2 - 1) * Math.sqrt(3) };
-      }
-      function normalPdf(x, mean, sd) { return Math.exp(-.5 * ((x - mean) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI)); }
-      function runCLT() {
-        const n = Number(cltN.value), reps = Number(cltReps.value), spec = populationSpec(cltPopulation.value);
-        document.getElementById('cltNOut').textContent = `n = ${n}`;
-        document.getElementById('cltRepsOut').textContent = labNumber(reps);
-        const means = new Array(reps); let total = 0;
-        for (let r = 0; r < reps; r++) {
-          let sum = 0; for (let j = 0; j < n; j++) sum += spec.sample();
-          means[r] = sum / n; total += means[r];
-        }
-        const empiricalMean = total / reps;
-        const empiricalVariance = means.reduce((acc, v) => acc + (v - empiricalMean) ** 2, 0) / reps;
-        const empiricalSd = Math.sqrt(empiricalVariance), theoreticalSe = spec.sd / Math.sqrt(n);
-        const range = 4.2 * theoreticalSe, min = spec.mean - range, max = spec.mean + range;
-        const bins = 34, counts = new Array(bins).fill(0), binWidth = (max - min) / bins;
-        means.forEach(v => { if (v >= min && v <= max) counts[Math.min(bins - 1, Math.floor((v - min) / binWidth))]++; });
-        const maxDensity = Math.max(...counts) / (reps * binWidth);
-        const yMax = Math.max(maxDensity * 1.18, normalPdf(spec.mean, spec.mean, theoreticalSe) * 1.12);
-        const canvas = labCanvas(document.getElementById('cltCanvas')); if (!canvas) return;
-        const {ctx,width,height} = canvas;
-        const xLabels = [{label:min.toFixed(2),position:0},{label:spec.mean.toFixed(2),position:.5},{label:max.toFixed(2),position:1}];
-        const a = labAxes(ctx,width,height,yMax,xLabels);
-        ctx.fillStyle = 'rgba(112,225,214,.68)';
-        counts.forEach((count,i) => {
-          const density = count / (reps * binWidth), barH = density / yMax * a.plotH;
-          const x = a.left + i / bins * a.plotW, w = a.plotW / bins - 1.2;
-          ctx.fillRect(x, a.bottom - barH, Math.max(1,w), barH);
-        });
-        ctx.beginPath();
-        for (let i = 0; i <= 180; i++) {
-          const xVal = min + (max - min) * i / 180, px = a.left + i / 180 * a.plotW;
-          const py = a.bottom - normalPdf(xVal,spec.mean,theoreticalSe) / yMax * a.plotH;
-          if (i === 0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
-        }
-        ctx.strokeStyle = '#c4f46b'; ctx.lineWidth = 2.2; ctx.stroke();
-        document.getElementById('cltChartCaption').textContent = `${labNumber(reps)} sample means · n = ${n}`;
-        document.getElementById('cltMean').textContent = labFmt(empiricalMean,3);
-        document.getElementById('cltSd').textContent = labFmt(empiricalSd,3);
-        document.getElementById('cltSe').textContent = labFmt(theoreticalSe,3);
-        document.getElementById('cltNStat').textContent = labNumber(n);
-        cltHasRun = true;
-      }
-      document.getElementById('runClt').addEventListener('click',runCLT);
-      cltN.addEventListener('input',() => document.getElementById('cltNOut').textContent = `n = ${cltN.value}`);
-      cltReps.addEventListener('input',() => document.getElementById('cltRepsOut').textContent = labNumber(cltReps.value));
-      [cltN,cltReps,cltPopulation].forEach(el => el.addEventListener('change',runCLT));
-
-      // Monte Carlo estimate of pi
-      const piPoints = document.getElementById('piPoints');
-      let piHasRun = false;
-      function runPi() {
-        const total = Number(piPoints.value), points = new Array(total); let inside = 0;
-        for (let i = 0; i < total; i++) {
-          const x = Math.random(), y = Math.random(), hit = x*x + y*y <= 1;
-          if (hit) inside++;
-          points[i] = [x,y,hit];
-        }
-        const estimate = 4 * inside / total, error = Math.abs(Math.PI - estimate);
-        const canvas = labCanvas(document.getElementById('piCanvas')); if (!canvas) return;
-        const {ctx,width,height} = canvas;
-        const side = Math.min(width - 38,height - 34), x0 = (width-side)/2, y0 = (height-side)/2;
-        // quarter-circle boundary and unit-square frame
-        ctx.strokeStyle = 'rgba(177,196,224,.45)'; ctx.lineWidth = 1.2; ctx.strokeRect(x0,y0,side,side);
-        ctx.beginPath(); ctx.moveTo(x0,y0+side); ctx.arc(x0,y0+side,side, -Math.PI/2, 0); ctx.closePath();
-        ctx.strokeStyle = 'rgba(196,244,107,.9)'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x0,y0+side); ctx.lineTo(x0+side,y0+side); ctx.lineTo(x0+side,y0); ctx.strokeStyle='rgba(177,196,224,.24)'; ctx.lineWidth=1; ctx.stroke();
-        // Draw every generated point, grouped by outcome to reduce canvas calls.
-        ctx.fillStyle = 'rgba(112,225,214,.72)'; ctx.beginPath();
-        points.forEach(([x,y,hit]) => { if (hit) { const px=x0+x*side, py=y0+side-y*side; ctx.moveTo(px+1.5,py); ctx.arc(px,py,1.5,0,Math.PI*2); } }); ctx.fill();
-        ctx.fillStyle = 'rgba(138,167,255,.72)'; ctx.beginPath();
-        points.forEach(([x,y,hit]) => { if (!hit) { const px=x0+x*side, py=y0+side-y*side; ctx.moveTo(px+1.5,py); ctx.arc(px,py,1.5,0,Math.PI*2); } }); ctx.fill();
-        document.getElementById('piPointsOut').textContent = labNumber(total);
-        document.getElementById('piChartCaption').textContent = `${labNumber(total)} random points`;
-        document.getElementById('piEstimate').textContent = labFmt(estimate,5);
-        document.getElementById('piError').textContent = labFmt(error,5);
-        document.getElementById('piInside').textContent = labNumber(inside);
-        document.getElementById('piTrials').textContent = labNumber(total);
-        piHasRun = true;
-      }
-      document.getElementById('runPi').addEventListener('click',runPi);
-      piPoints.addEventListener('input',() => document.getElementById('piPointsOut').textContent = labNumber(piPoints.value));
-      piPoints.addEventListener('change',runPi);
-
-      // Probability distribution explorer
-      const distType = document.getElementById('distType'), distA = document.getElementById('distA'), distB = document.getElementById('distB');
-      function updateDistributionControls() {
-        const type = distType.value, labelA = document.getElementById('distALabel'), labelB = document.getElementById('distBLabel'), help = document.getElementById('distHelp');
-        const bControl = document.getElementById('distBControl');
-        if (type === 'normal') {
-          labelA.textContent = 'Mean (μ)'; labelB.textContent = 'Standard deviation (σ)';
-          distA.min='-3'; distA.max='3'; distA.step='.1'; distA.value='0';
-          distB.min='.3'; distB.max='2.5'; distB.step='.1'; distB.value='1'; bControl.classList.remove('lab-hidden');
-          help.textContent='The Normal distribution is symmetric around μ; σ controls its spread.';
-        } else if (type === 'binomial') {
-          labelA.textContent = 'Trials (n)'; labelB.textContent = 'Success probability (p)';
-          distA.min='5'; distA.max='40'; distA.step='1'; distA.value='20';
-          distB.min='.05'; distB.max='.95'; distB.step='.05'; distB.value='.5'; bControl.classList.remove('lab-hidden');
-          help.textContent='Binomial models the number of successes in n independent trials with constant success probability p.';
-        } else {
-          labelA.textContent = 'Rate (λ)'; distA.min='.5'; distA.max='12'; distA.step='.5'; distA.value='4';
-          bControl.classList.add('lab-hidden'); help.textContent='Poisson models event counts in a fixed interval when events occur independently at average rate λ.';
-        }
-        syncDistributionLabels();
-      }
-      function syncDistributionLabels() {
-        document.getElementById('distAOut').textContent = Number(distA.value).toFixed(distType.value === 'binomial' ? 0 : 1);
-        document.getElementById('distBOut').textContent = Number(distB.value).toFixed(2).replace(/0$/,'').replace(/\.$/,'');
-      }
-      function factorialLog(n) { let sum=0; for(let i=2;i<=n;i++) sum+=Math.log(i); return sum; }
-      function chooseProbability(n,k,p) {
-        if (k<0 || k>n) return 0;
-        const logP = factorialLog(n)-factorialLog(k)-factorialLog(n-k) + (k===0?0:k*Math.log(p)) + (k===n?0:(n-k)*Math.log1p(-p));
-        return Math.exp(logP);
-      }
-      function poissonProbability(lambda,k) { return Math.exp(-lambda + k*Math.log(lambda) - factorialLog(k)); }
-      function runDistribution() {
-        const type=distType.value, a=Number(distA.value), b=Number(distB.value);
-        syncDistributionLabels();
-        let xs=[], ys=[], mean=0, variance=0, title='', caption='', kind='', support='';
-        if(type==='normal') {
-          mean=a; variance=b*b; title='NORMAL PROBABILITY DENSITY'; caption=`μ = ${a.toFixed(1)} · σ = ${b.toFixed(1)}`; kind='PDF'; support='ℝ';
-          const min=a-4*b,max=a+4*b,steps=100;
-          for(let i=0;i<=steps;i++){const x=min+(max-min)*i/steps;xs.push(x);ys.push(normalPdf(x,a,b));}
-        } else if(type==='binomial') {
-          const n=Math.round(a), prob=b; mean=n*prob; variance=n*prob*(1-prob); title='BINOMIAL PROBABILITY MASS'; caption=`n = ${n} · p = ${prob.toFixed(2)}`; kind='PMF'; support=`0 … ${n}`;
-          for(let k=0;k<=n;k++){xs.push(k);ys.push(chooseProbability(n,k,prob));}
-        } else {
-          const lambda=a; mean=lambda; variance=lambda; title='POISSON PROBABILITY MASS'; caption=`λ = ${lambda.toFixed(1)}`; kind='PMF'; support='0, 1, 2, …';
-          const maxK=Math.min(30,Math.max(12,Math.ceil(lambda+4*Math.sqrt(lambda)+3)));
-          for(let k=0;k<=maxK;k++){xs.push(k);ys.push(poissonProbability(lambda,k));}
-        }
-        const canvas=labCanvas(document.getElementById('distCanvas')); if(!canvas)return;
-        const {ctx,width,height}=canvas, yMax=Math.max(...ys)*1.18 || 1;
-        const labels=type==='normal'?[{label:xs[0].toFixed(1),position:0},{label:mean.toFixed(1),position:.5},{label:xs[xs.length-1].toFixed(1),position:1}]:[{label:String(xs[0]),position:0},{label:String(xs[Math.floor(xs.length/2)]),position:.5},{label:String(xs[xs.length-1]),position:1}];
-        const chart=labAxes(ctx,width,height,yMax,labels);
-        if(type==='normal') {
-          const points=xs.map((x,i)=>({x:chart.left+i/(xs.length-1)*chart.plotW,y:chart.bottom-ys[i]/yMax*chart.plotH}));
-          const gradient=ctx.createLinearGradient(0,chart.top,0,chart.bottom); gradient.addColorStop(0,'rgba(112,225,214,.23)'); gradient.addColorStop(1,'rgba(112,225,214,0)');
-          ctx.beginPath(); points.forEach((pt,i)=>i===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y)); ctx.lineTo(chart.right,chart.bottom); ctx.lineTo(chart.left,chart.bottom); ctx.closePath(); ctx.fillStyle=gradient; ctx.fill();
-          ctx.beginPath(); points.forEach((pt,i)=>i===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y)); ctx.strokeStyle='#70e1d6'; ctx.lineWidth=2.5; ctx.stroke();
-          const meanX=chart.left+(mean-xs[0])/(xs[xs.length-1]-xs[0])*chart.plotW; ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(meanX,chart.top);ctx.lineTo(meanX,chart.bottom);ctx.strokeStyle='rgba(196,244,107,.8)';ctx.stroke();ctx.setLineDash([]);
-        } else {
-          const band=chart.plotW/xs.length,barW=Math.max(2,band*.62);
-          ys.forEach((v,i)=>{const x=chart.left+i*band+(band-barW)/2,h=v/yMax*chart.plotH;ctx.fillStyle='rgba(112,225,214,.72)';ctx.fillRect(x,chart.bottom-h,barW,h);ctx.fillStyle='#c4f46b';ctx.beginPath();ctx.arc(x+barW/2,chart.bottom-h,2.2,0,Math.PI*2);ctx.fill();});
-        }
-        document.getElementById('distChartTitle').textContent=title; document.getElementById('distChartCaption').textContent=caption;
-        document.getElementById('distMean').textContent=labFmt(mean,3); document.getElementById('distVariance').textContent=labFmt(variance,3);
-        document.getElementById('distKind').textContent=kind; document.getElementById('distSupport').textContent=support;
-      }
-      distType.addEventListener('change',()=>{updateDistributionControls();runDistribution();});
-      [distA,distB].forEach(el=>el.addEventListener('input',syncDistributionLabels));
-      [distA,distB].forEach(el=>el.addEventListener('change',runDistribution));
-      document.getElementById('runDist').addEventListener('click',runDistribution);
-
-      // Draw once the lab is laid out; redraw charts when the browser changes size.
-      const redrawLab = () => {
-        if (document.getElementById('labClt').classList.contains('active')) runCLT();
-        if (document.getElementById('labPi').classList.contains('active')) runPi();
-        if (document.getElementById('labDist').classList.contains('active')) runDistribution();
-      };
-      updateDistributionControls();
-      requestAnimationFrame(() => { runCLT(); runDistribution(); });
-      let labResizeTimer;
-      window.addEventListener('resize', () => { clearTimeout(labResizeTimer); labResizeTimer=setTimeout(redrawLab,180); }, {passive:true});
-
-    })();
-  </script>
-</body>
-</html>
+    .figma-dims {
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #050608;
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+     
