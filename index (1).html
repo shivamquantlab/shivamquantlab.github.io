@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivam Malik — Data Science, Applied Math & AI Portfolio</title>
+  <meta name="description" content="Interactive self-building resume portfolio of Shivam Malik — Physics, Statistics & Mathematics graduate building PINNs, Data Science pipelines, and Applied AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & THEME ENGINE
+    ============================================================ */
+    :root {
+      --bg: #06070a;
+      --bg-elev: #0c0e14;
+      --surface: rgba(16, 19, 28, 0.72);
+      --surface-solid: #10131c;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fc;
+      --text-muted: #98a2b8;
+      --text-dim: #626c82;
+
+      --accent: #22d3ee;
+      --accent-2: #38bdf8;
+      --accent-rgb: 34, 211, 238;
+      --accent-glow: rgba(34, 211, 238, 0.24);
+
+      --figma-blue: #0d99ff;
+      --figma-magenta: #ff2a85;
+
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --radius: 18px;
+      --radius-sm: 10px;
+      --container: 1180px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="violet"] {
+      --accent: #a78bfa;
+      --accent-2: #c084fc;
+      --accent-rgb: 167, 139, 250;
+      --accent-glow: rgba(167, 139, 250, 0.25);
+    }
+    [data-theme="emerald"] {
+      --accent: #34d399;
+      --accent-2: #4ade80;
+      --accent-rgb: 52, 211, 153;
+      --accent-glow: rgba(52, 211, 153, 0.24);
+    }
+    [data-theme="amber"] {
+      --accent: #fbbf24;
+      --accent-2: #fb923c;
+      --accent-rgb: 251, 191, 36;
+      --accent-glow: rgba(251, 191, 36, 0.24);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Blueprint Grid + Glow + Subtle Grain */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -3; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 15%, #000 35%, transparent 100%);
+    }
+    .bg-aura {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(640px circle at 18% 12%, rgba(var(--accent-rgb), 0.14), transparent 60%),
+        radial-gradient(560px circle at 85% 28%, rgba(var(--accent-rgb), 0.08), transparent 60%),
+        radial-gradient(700px circle at 50% 90%, rgba(13, 153, 255, 0.08), transparent 65%);
+      transition: background 0.6s ease;
+    }
+    .bg-grain {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================================
+       NAVBAR & TELEMETRY
+    ============================================================ */
+    .navbar {
+      position: sticky; top: 0; z-index: 90;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 7, 10, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; height: 64px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; font-size: 1rem;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--figma-blue));
+      color: #05070c; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 20px;
+      font-size: 0.86rem; color: var(--text-muted);
+    }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-controls {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .icon-btn, .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 34px; padding: 0 11px; border-radius: 9px;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--text);
+      transition: all 0.2s var(--ease-out);
+      white-space: nowrap;
+    }
+    .icon-btn:hover, .pill-btn:hover {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      background: rgba(var(--accent-rgb), 0.12);
+      transform: translateY(-1px);
+    }
+    .pill-btn.primary {
+      background: var(--accent); color: #05080f; border-color: transparent; font-weight: 700;
+    }
+    .pill-btn.primary:hover { filter: brightness(1.08); background: var(--accent); color: #05080f; }
+
+    .theme-dots {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 8px; border-radius: 9px;
+      background: rgba(255,255,255,0.035); border: 1px solid var(--border);
+    }
+    .theme-dot {
+      width: 13px; height: 13px; border-radius: 50%;
+      border: 2px solid transparent; transition: transform 0.2s, border-color 0.2s;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active { border-color: #fff; transform: scale(1.12); }
+
+    /* ============================================================
+       SELF-BUILDING FIGMA WIREFRAME SYSTEM
+    ============================================================ */
+    .build-node {
+      position: relative;
+      transition: opacity 0.65s var(--ease-out), transform 0.7s var(--ease-out), filter 0.65s var(--ease-out);
+    }
+    .build-node.pre-build {
+      opacity: 0.08;
+      transform: translateY(18px) scale(0.985);
+      filter: saturate(0.2);
+    }
+    .build-node.building {
+      opacity: 0.82;
+      transform: translateY(0) scale(1);
+      filter: saturate(0.7);
+      outline: 1.5px solid var(--figma-blue);
+      outline-offset: 4px;
+      border-radius: var(--radius);
+    }
+    .build-node.built {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: saturate(1);
+    }
+
+    /* Figma selection overlay layer */
+    #figma-stage {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9990; overflow: hidden;
+    }
+    .mp-cursor {
+      position: fixed; left: 0; top: 0;
+      will-change: transform, opacity;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .mp-cursor svg { width: 17px; height: 17px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); display: block; }
+    .mp-tag {
+      position: absolute; left: 13px; top: 13px;
+      padding: 2px 7px; border-radius: 5px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      color: #06070a; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .figma-box {
+      position: fixed; pointer-events: none;
+      border: 1.5px solid var(--figma-blue);
+      background: rgba(13, 153, 255, 0.06);
+      border-radius: 6px;
+      transition: opacity 0.35s ease;
+    }
+    .figma-box::before, .figma-box::after {
+      content: ''; position: absolute; width: 7px; height: 7px;
+      background: #fff; border: 1.5px solid var(--figma-blue);
+    }
+    .figma-box::before { top: -4px; left: -4px; }
+    .figma-box::after { bottom: -4px; right: -4px; }
+    .figma-label {
+      position: absolute; top: -22px; left: 0;
+      padding: 2px 7px; border-radius: 4px;
+      background: var(--figma-blue); color: #fff;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .figma-dim {
+      position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+      padding: 1px 7px; border-radius: 4px;
+      background: var(--figma-blue); color: #fff;
+      font-family: var(--font-mono); font-size: 10px; white-space: nowrap;
+    }
+    .smart-guide {
+      position: fixed; pointer-events: none; z-index: 9985;
+      border-color: var(--figma-magenta);
+      opacity: 0.85; transition: opacity 0.3s ease;
+    }
+    .smart-guide.h { height: 0; border-top: 1px dashed var(--figma-magenta); left: 0; right: 0; }
+    .smart-guide.v { width: 0; border-left: 1px dashed var(--figma-magenta); top: 0; bottom: 0; }
+    .click-ripple {
+      position: fixed; width: 22px; height: 22px; margin-left: -11px; margin-top: -11px;
+      border-radius: 50%; border: 2px solid var(--accent);
+      pointer-events: none; z-index: 9995;
+      animation: rippleOut 0.55s var(--ease-out) forwards;
+    }
+    @keyframes rippleOut {
+      from { transform: scale(0.2); opacity: 0.95; }
+      to { transform: scale(2.2); opacity: 0; }
+    }
+
+    /* Floating Figma Color Inspector during build */
+    .inspector-toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 9992;
+      width: 240px; padding: 13px 14px; border-radius: 14px;
+      background: rgba(15, 18, 28, 0.94); backdrop-filter: blur(16px);
+      border: 1px solid rgba(13, 153, 255, 0.45);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+      font-family: var(--font-mono); font-size: 0.72rem;
+      transform: translateY(20px); opacity: 0; pointer-events: none;
+      transition: all 0.35s var(--ease-out);
+    }
+    .inspector-toast.show { transform: translateY(0); opacity: 1; }
+    .inspector-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .swatch-bar { display: flex; gap: 6px; margin-top: 9px; }
+    .swatch-chip { flex: 1; height: 18px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.2); transition: transform 0.2s; }
+    .swatch-chip.active { transform: scale(1.08); box-shadow: 0 0 12px rgba(255,255,255,0.45); border-color: #fff; }
+
+    /* ============================================================
+       HERO SECTION + INTERACTIVE PINN SIMULATION
+    ============================================================ */
+    .hero {
+      padding: 58px 0 42px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.09);
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 5.2vw, 4.15rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero-title .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 0;
+    }
+    .hero-sub {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+    .hero-identity {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 26px;
+    }
+    .avatar-wrap {
+      position: relative; width: 58px; height: 58px; border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--accent), var(--figma-blue));
+      cursor: pointer; flex-shrink: 0;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .avatar-wrap:hover { transform: scale(1.06); }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+      background: #0d111a; display: grid; place-items: center;
+      font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--accent);
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-hint {
+      position: absolute; bottom: -4px; right: -4px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--surface-solid); border: 1px solid var(--border-strong);
+      display: grid; place-items: center; font-size: 10px;
+    }
+    .id-meta strong { display: block; font-size: 0.96rem; }
+    .id-meta span { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
+
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 28px;
+    }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px;
+      font-weight: 600; font-size: 0.9rem;
+      transition: all 0.25s var(--ease-out);
+    }
+    .btn-cta.solid {
+      background: var(--accent); color: #05070c;
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+    .btn-cta.solid:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-cta.ghost {
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border-strong); color: var(--text);
+    }
+    .btn-cta.ghost:hover { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.1); transform: translateY(-2px); }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    }
+    .kpi-card {
+      padding: 13px 14px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .kpi-val {
+      font-family: var(--font-display); font-size: 1.45rem; font-weight: 800;
+      color: var(--text); letter-spacing: -0.02em; line-height: 1.1;
+    }
+    .kpi-label {
+      font-family: var(--font-mono); font-size: 0.67rem; color: var(--text-muted);
+      margin-top: 4px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+
+    /* Interactive PINN Card */
+    .pinn-card {
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(17,22,34,0.9), rgba(9,11,17,0.95));
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .pinn-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.18); }
+    .win-dots span:nth-child(1) { background: #ff5f56; }
+    .win-dots span:nth-child(2) { background: #ffbd2e; }
+    .win-dots span:nth-child(3) { background: #27c93f; }
+    #pinn-canvas {
+      display: block; width: 100%; height: 320px; cursor: crosshair; touch-action: none;
+    }
+    .pinn-footer {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      padding: 12px 16px; border-top: 1px solid var(--border);
+      background: rgba(6, 8, 12, 0.7);
+      font-family: var(--font-mono); font-size: 0.7rem;
+    }
+    .pinn-metric span { display: block; color: var(--text-dim); font-size: 0.63rem; }
+    .pinn-metric strong { color: var(--accent); font-weight: 600; }
+
+    /* ============================================================
+       SECTIONS & HEADINGS
+    ============================================================ */
+    section.section { padding: 54px 0; position: relative; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
+    }
+    .sec-kicker {
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: var(--font-display); font-size: clamp(1.7rem, 3.3vw, 2.45rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.12;
+    }
+    .sec-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent); }
+
+    /* Spotlight Card Base */
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.3s var(--ease-out);
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), 0.12), transparent 65%);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .card:hover::before { opacity: 1; }
+    .card:hover { border-color: rgba(var(--accent-rgb), 0.42); transform: translateY(-3px); }
+
+    /* ============================================================
+       BENTO CREDENTIALS GRID
+    ============================================================ */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+
+    .badge-mono {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.1); border: 1px solid rgba(var(--accent-rgb), 0.26);
+      font-family: var(--font-mono); font-size: 0.69rem; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .bento-title {
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 6px;
+    }
+    .bento-sub { color: var(--text-muted); font-size: 0.88rem; }
+    .mini-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .mini-pill {
+      padding: 4px 9px; border-radius: 8px;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
+    }
+
+    /* Russian Progress Ring */
+    .ring-row { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+    .ring-svg { width: 76px; height: 76px; flex-shrink: 0; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 7; }
+    .ring-fg {
+      fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round;
+      stroke-dasharray: 201; stroke-dashoffset: 66;
+      filter: drop-shadow(0 0 8px var(--accent-glow));
+    }
+
+    /* ============================================================
+       PROJECTS & CASE STUDIES
+    ============================================================ */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(var(--accent-rgb), 0.16);
+      border-color: var(--accent); color: var(--text);
+    }
+
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .project-card {
+      display: flex; flex-direction: column; cursor: pointer; padding: 0;
+    }
+    .project-vis {
+      height: 152px; position: relative;
+      background: linear-gradient(145deg, rgba(var(--accent-rgb), 0.08), rgba(10,13,20,0.92));
+      border-bottom: 1px solid var(--border);
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .project-vis svg { width: 88%; height: 82%; }
+    .svg-draw {
+      stroke-dasharray: 420; stroke-dashoffset: 420;
+      animation: drawStroke 2.2s var(--ease-out) forwards;
+    }
+    @keyframes drawStroke { to { stroke-dashoffset: 0; } }
+
+    .project-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .project-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); margin-bottom: 8px;
+    }
+    .project-title { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+    .project-desc { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 14px; flex: 1; }
+    .project-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+    }
+    .project-foot span:last-child { color: var(--accent); }
+
+    /* ============================================================
+       TIMELINE & CAPABILITY MATRIX
+    ============================================================ */
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px;
+      background: linear-gradient(180deg, var(--accent), rgba(255,255,255,0.08));
+    }
+    .tl-item { position: relative; margin-bottom: 20px; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: -22px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2.5px solid var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    .tl-period { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); }
+    .tl-role { font-family: var(--font-display); font-size: 1.06rem; font-weight: 700; margin: 2px 0; }
+    .tl-org { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; }
+    .tl-desc { font-size: 0.86rem; color: var(--text-muted); }
+
+    .skill-row { margin-bottom: 15px; }
+    .skill-row:last-child { margin-bottom: 0; }
+    .skill-top {
+      display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px;
+    }
+    .skill-top span:last-child { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); }
+    .skill-bar {
+      height: 7px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%; border-radius: 999px; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--figma-blue));
+      box-shadow: 0 0 14px var(--accent-glow);
+      transition: width 1.15s var(--ease-out);
+    }
+
+    /* ============================================================
+       760-CURSOR KINETIC SWARM FINALE
+    ============================================================ */
+    .swarm-wrap {
+      border-radius: 24px;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb), 0.1), rgba(7,9,14,0.96) 70%);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+    .swarm-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      background: rgba(8,10,16,0.75);
+    }
+    .swarm-controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .swarm-btn {
+      padding: 6px 12px; border-radius: 8px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .swarm-btn.active, .swarm-btn:hover {
+      background: var(--accent); color: #05070c; border-color: transparent; font-weight: 700;
+    }
+    .swarm-input {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border-strong);
+      border-radius: 8px; padding: 6px 10px; width: 135px;
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--text);
+      outline: none;
+    }
+    .swarm-input:focus { border-color: var(--accent); }
+    #swarm-canvas {
+      display: block; width: 100%; height: 340px; cursor: pointer; touch-action: pan-y;
+    }
+    .swarm-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 20px; border-top: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+    }
+
+    /* ============================================================
+       CONTACT & FOOTER
+    ============================================================ */
+    .contact-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 30px; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.14), rgba(13,153,255,0.08), rgba(14,17,26,0.9));
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+    }
+    footer {
+      padding: 34px 0 54px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+
+    /* ============================================================
+       MODALS (PROJECT CASE STUDY + CMD+K PALETTE)
+    ============================================================ */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(4, 6, 10, 0.78); backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-box {
+      width: 100%; max-width: 660px; max-height: 88vh; overflow-y: auto;
+      background: #0d1018; border: 1px solid var(--border-strong);
+      border-radius: 20px; padding: 26px;
+      box-shadow: 0 32px 90px rgba(0,0,0,0.75);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .close-btn:hover { background: rgba(255,255,255,0.14); }
+    .case-block { margin-top: 16px; }
+    .case-block h4 {
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+    }
+    .case-block p, .case-block li { font-size: 0.9rem; color: var(--text-muted); }
+    .case-block ul { padding-left: 18px; display: grid; gap: 6px; }
+
+    /* Command Palette */
+    .cmd-box { max-width: 520px; padding: 14px; }
+    .cmd-input {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-strong);
+      color: var(--text); font-family: var(--font-mono); font-size: 0.88rem; outline: none;
+      margin-bottom: 10px;
+    }
+    .cmd-list { display: grid; gap: 4px; max-height: 300px; overflow-y: auto; }
+    .cmd-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 10px; text-align: left;
+      font-size: 0.86rem; color: var(--text); transition: background 0.15s;
+    }
+    .cmd-item:hover { background: rgba(var(--accent-rgb), 0.14); }
+    .cmd-item span:last-child { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 980px) {
+      .hero-grid, .split-2 { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .span-5, .span-4, .span-3, .span-7, .span-6 { grid-column: span 12; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 34px 0 28px; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .status-pill, .hide-xs { display: none; }
+      #pinn-canvas { height: 250px; }
+      #swarm-canvas { height: 260px; }
+      .inspector-toast { right: 12px; left: 12px; width: auto; bottom: 12px; }
+    }
+
+    /* ============================================================
+       ATS-FRIENDLY PRINT / PDF STYLESHEET
+    ============================================================ */
+    @media print {
+      * { box-shadow: none !important; text-shadow: none !important; }
+      html, body { background: #fff !important; color: #111 !important; font-size: 11pt; }
+      .navbar, #figma-stage, .inspector-toast, .bg-grid, .bg-aura, .bg-grain,
+      .pinn-card, .swarm-wrap, .hero-actions, .filter-bar, .modal-backdrop { display: none !important; }
+      .build-node { opacity: 1 !important; transform: none !important; filter: none !important; outline: none !important; }
+      .card, .kpi-card, .contact-banner {
+        background: #fff !important; border: 1px solid #d1d5db !important; color: #111 !important; break-inside: avoid;
+      }
+      .hero-title, .sec-title, .bento-title, .project-title, .tl-role, .kpi-val { color: #000 !important; }
+      .hero-sub, .bento-sub, .project-desc, .tl-org, .tl-desc, .kpi-label { color: #333 !important; }
+      .badge-mono, .sec-kicker, .tl-period, .project-meta, .hero-title .serif-accent { color: #0369a1 !important; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .project-vis { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-aura"></div>
+  <div class="bg-grain"></div>
+
+  <!-- Multiplayer Figma Overlay Layer -->
+  <div id="figma-stage" aria-hidden="true"></div>
+
+  <!-- Floating Figma Color Inspector Toast -->
+  <div id="inspector-toast" class="inspector-toast" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="color:#0d99ff;font-weight:700;">FIGMA INSPECTOR</span>
+      <span id="insp-agent" style="color:var(--text-muted);">Agent #07</span>
+    </div>
+    <div class="inspector-row">
+      <span style="color:var(--text-muted);">Token</span>
+      <strong id="insp-token" style="color:var(--accent);">--accent: #22d3ee</strong>
+    </div>
+    <div class="swatch-bar">
+      <div class="swatch-chip" data-sw="cyan" style="background:#22d3ee"></div>
+      <div class="swatch-chip" data-sw="violet" style="background:#a78bfa"></div>
+      <div class="swatch-chip" data-sw="emerald" style="background:#34d399"></div>
+      <div class="swatch-chip" data-sw="amber" style="background:#fbbf24"></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="#top" class="brand">
+          <span class="brand-mark">SM</span>
+          <span>Shivam Malik</span>
+        </a>
+        <div class="status-pill" id="telemetry-pill">
+          <span class="status-dot"></span>
+          <span id="telemetry-text">AGENTS: 18 BUILDING</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#credentials">Credentials</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Journey</a>
+        <a href="#swarm">Swarm</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="theme-dots hide-xs" title="Accent Theme">
+          <button class="theme-dot active" data-set-theme="cyan" style="background:#22d3ee" aria-label="Quantum Cyan"></button>
+          <button class="theme-dot" data-set-theme="violet" style="background:#a78bfa" aria-label="Neural Violet"></button>
+          <button class="theme-dot" data-set-theme="emerald" style="background:#34d399" aria-label="Signal Emerald"></button>
+          <button class="theme-dot" data-set-theme="amber" style="background:#fbbf24" aria-label="Solar Amber"></button>
+        </div>
+        <button class="icon-btn" id="btn-sound" title="Toggle Build Audio">🔇</button>
+        <button class="pill-btn" id="btn-replay" title="Replay 18-cursor self-build">↻ <span class="hide-xs">Replay</span></button>
+        <button class="pill-btn" id="btn-skip" title="Skip animation">Skip</button>
+        <button class="icon-btn hide-xs" id="btn-cmd" title="Command Palette (Ctrl+K)">⌘K</button>
+        <button class="pill-btn primary" id="btn-print" title="Export ATS-friendly PDF">CV / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="build-node" data-frame="HERO.INTRO" data-order="1">
+          <div class="eyebrow">
+            <span>●</span>
+            <span id="hero-eyebrow">OPEN TO 2027 M.SC. & DATA SCIENCE ROLES</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="type-headline">Building Applied AI from</span><br />
+            <span class="serif-accent">Physics, Stats &amp; Code.</span>
+          </h1>
+
+          <p class="hero-sub" id="hero-summary"></p>
+
+          <div class="hero-identity">
+            <label class="avatar-wrap" title="Click to preview your own photo">
+              <input type="file" id="avatar-upload" accept="image/*" hidden />
+              <div class="avatar-inner" id="avatar-preview">SM</div>
+              <span class="avatar-hint">✎</span>
+            </label>
+            <div class="id-meta">
+              <strong id="id-name">Shivam Malik</strong>
+              <span id="id-sub">B.Sc. (Physics, Statistics, Mathematics) · Shamli, India → M.Sc. 2027</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-cta solid">Explore Flagship Work →</a>
+            <a id="github-cta" href="https://github.com/shivamquantlab" target="_blank" rel="noopener" class="btn-cta ghost">GitHub Profile ↗</a>
+            <a href="#contact" class="btn-cta ghost">Get in Touch</a>
+          </div>
+
+          <div class="kpi-strip" id="kpi-strip"></div>
+        </div>
+
+        <!-- LIVE 60FPS PINN PDE SIMULATOR -->
+        <div class="pinn-card build-node" data-frame="HERO.PINN_SIM" data-order="2">
+          <div class="pinn-header">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span>PINN_PDE_SOLVER.PY · 2D WAVE/HEAT MESH</span>
+            <span style="color:var(--accent);">LIVE 60FPS</span>
+          </div>
+          <canvas id="pinn-canvas"></canvas>
+          <div class="pinn-footer">
+            <div class="pinn-metric"><span>PDE RESIDUAL</span><strong id="m-pde">1.42e-4</strong></div>
+            <div class="pinn-metric"><span>COLLOCATION NODES</span><strong id="m-nodes">1,024 pts</strong></div>
+            <div class="pinn-metric"><span>INTERACTION</span><strong>Drag / Touch Mesh</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO CREDENTIALS -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-head build-node" data-frame="SECTION.BENTO" data-order="3">
+          <div>
+            <div class="sec-kicker">01 / Academic &amp; Discipline Architecture</div>
+            <h2 class="sec-title">Quant Foundations &amp; <em>Verified Execution</em></h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card span-5 build-node" data-frame="BENTO.DEGREE" data-order="4">
+            <div class="badge-mono">UNDERGRADUATE DEGREE · 2024</div>
+            <h3 class="bento-title">B.Sc. Physics, Statistics &amp; Mathematics</h3>
+            <p class="bento-sub">Maa Shakumbhari University · CGPA <strong>6.86 / 10</strong>. Built strong analytical grounding in differential equations, probability distributions, linear algebra, and statistical inference.</p>
+            <div class="mini-pills">
+              <span class="mini-pill">Class XII: 85%</span>
+              <span class="mini-pill">Class X: 80%</span>
+              <span class="mini-pill">Target: Skoltech / HSE / NSU 2027</span>
+            </div>
+          </div>
+
+          <div class="card span-4 build-node" data-frame="BENTO.CERTIFICATES" data-order="5">
+            <div class="badge-mono">STEPIK &amp; SELF-DIRECTED LABS</div>
+            <h3 class="bento-title">Python, Statistics &amp; ML Stack</h3>
+            <p class="bento-sub">Completed Stepik Python (#58852), Advanced Python, and Applied Statistics courses while scaling an open-source GitHub portfolio toward 30+ reproducible repositories.</p>
+            <div class="mini-pills">
+              <span class="mini-pill">Python</span>
+              <span class="mini-pill">Pandas / NumPy</span>
+              <span class="mini-pill">SQL</span>
+              <span class="mini-pill">Power BI</span>
+              <span class="mini-pill">Neural Nets</span>
+            </div>
+          </div>
+
+          <div class="card span-3 build-node" data-frame="BENTO.RUSSIAN" data-order="6">
+            <div class="badge-mono">GLOBAL READINESS</div>
+            <h3 class="bento-title">Russian Track</h3>
+            <div class="ring-row">
+              <svg class="ring-svg" viewBox="0 0 80 80">
+                <circle class="ring-bg" cx="40" cy="40" r="32"></circle>
+                <circle class="ring-fg" cx="40" cy="40" r="32"></circle>
+              </svg>
+              <div>
+                <strong style="font-family:var(--font-display);font-size:1.1rem;display:block;">A2 → B2</strong>
+                <span style="font-size:0.78rem;color:var(--text-muted);">Active conversational &amp; academic prep for 2027 relocation.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card span-6 build-node" data-frame="BENTO.SPRINT" data-order="7">
+            <div class="badge-mono">OPERATING CADENCE</div>
+            <h3 class="bento-title">The 2 + 2 + 1 Daily Engineering Protocol</h3>
+            <p class="bento-sub">5 focused hours every single day: 2 hours deep coding &amp; ML implementation, 2 hours math/statistics &amp; coursework, and 1 hour documentation, GitHub shipping, and language mastery.</p>
+          </div>
+
+          <div class="card span-6 build-node" data-frame="BENTO.HYBRID" data-order="8">
+            <div class="badge-mono">COMMUNICATION EDGE</div>
+            <h3 class="bento-title">Educator &amp; Visual Storyteller</h3>
+            <p class="bento-sub">3 years of teaching experience explaining complex STEM concepts with clarity, paired with 2 years of freelance video editing and technical storytelling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head build-node" data-frame="SECTION.PROJECTS" data-order="9">
+          <div>
+            <div class="sec-kicker">02 / Selected Engineering &amp; Analytics</div>
+            <h2 class="sec-title">Flagship <em>Projects</em> &amp; Case Studies</h2>
+          </div>
+          <div class="filter-bar" id="project-filters"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE & CAPABILITY MATRIX -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head build-node" data-frame="SECTION.MATRIX" data-order="10">
+          <div>
+            <div class="sec-kicker">03 / Experience &amp; Technical Depth</div>
+            <h2 class="sec-title">Trajectory &amp; <em>Capability</em> Matrix</h2>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="card build-node" data-frame="TIMELINE.RAIL" data-order="11">
+            <div class="badge-mono">EXPERIENCE &amp; EDUCATION</div>
+            <div class="timeline" id="timeline-list"></div>
+          </div>
+
+          <div class="card build-node" data-frame="SKILLS.MATRIX" data-order="12">
+            <div class="badge-mono">QUANT &amp; TECHNICAL STACK</div>
+            <div id="skills-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 760-CURSOR KINETIC SWARM FINALE -->
+    <section class="section" id="swarm">
+      <div class="container">
+        <div class="section-head build-node" data-frame="FINALE.SWARM" data-order="13">
+          <div>
+            <div class="sec-kicker">04 / Interactive Finale</div>
+            <h2 class="sec-title">Command the <em>Cursor Swarm</em></h2>
+          </div>
+        </div>
+
+        <div class="swarm-wrap build-node" data-frame="CANVAS.760" data-order="14">
+          <div class="swarm-top">
+            <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent);" id="swarm-count-label">760 VECTOR CURSORS · INTERACTIVE PHYSICS</div>
+            <div class="swarm-controls">
+              <button class="swarm-btn active" data-word="SHIVAM">SHIVAM</button>
+              <button class="swarm-btn" data-word="DATA × AI">DATA × AI</button>
+              <button class="swarm-btn" data-word="PINN">PINN</button>
+              <button class="swarm-btn" data-word="♥">♥</button>
+              <button class="swarm-btn" data-word="HIRE ME">HIRE ME</button>
+              <input class="swarm-input" id="swarm-custom" maxlength="12" placeholder="Type word..." aria-label="Custom swarm word" />
+            </div>
+          </div>
+          <canvas id="swarm-canvas"></canvas>
+          <div class="swarm-foot">
+            <span>Move pointer or tap inside canvas to scatter &amp; burst cursors</span>
+            <span>Built in single-file HTML, CSS &amp; Vanilla JS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-banner build-node" data-frame="FOOTER.CONTACT" data-order="15">
+          <div>
+            <div class="sec-kicker">05 / Let's Collaborate</div>
+            <h2 class="sec-title" style="margin-bottom:6px;">Ready for <em>Data Science</em>, Research &amp; Internships</h2>
+            <p style="color:var(--text-muted);font-size:0.93rem;">Open to remote Data Science / SQL internships, ML research collaborations, and 2027 graduate admissions inquiries.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a id="email-cta" href="mailto:shivam.malik@example.com" class="btn-cta solid">Send Email ↗</a>
+            <a id="github-cta-2" href="https://github.com/shivamquantlab" target="_blank" rel="noopener" class="btn-cta ghost">GitHub</a>
+            <a id="linkedin-cta" href="https://linkedin.com" target="_blank" rel="noopener" class="btn-cta ghost">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      <span>© <span id="year-now">2026</span> Shivam Malik · shivamquantlab.github.io</span>
+      <span>Press <strong>⌘K</strong> / <strong>Ctrl+K</strong> for quick commands</span>
+    </footer>
+  </div>
+
+  <!-- PROJECT CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="badge-mono" id="pm-cat" style="margin-bottom:6px;">CATEGORY</div>
+          <h3 id="pm-title" style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;"></h3>
+        </div>
+        <button class="close-btn" id="pm-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="case-block">
+        <h4>Problem Statement</h4>
+        <p id="pm-problem"></p>
+      </div>
+      <div class="case-block">
+        <h4>Architecture &amp; Engineering Highlights</h4>
+        <ul id="pm-highlights"></ul>
+      </div>
+      <div class="case-block">
+        <h4>Technology Stack</h4>
+        <div class="mini-pills" id="pm-stack"></div>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a id="pm-repo" href="#" target="_blank" rel="noopener" class="btn-cta solid">View Repository ↗</a>
+        <button class="btn-cta ghost" id="pm-close-2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true">
+    <div class="modal-box cmd-box">
+      <input type="text" class="cmd-input" id="cmd-input" placeholder="Type a command... (e.g., replay, theme, projects, pdf)" />
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. EDITABLE RESUME_DATA (Update your links here anytime!)
+    ============================================================ */
+    const RESUME_DATA = {
+      name: "Shivam Malik",
+      tagline: "B.Sc. (Physics, Statistics, Mathematics) · Shamli, India → M.Sc. 2027",
+      summary:
+        "Quantitative problem-solver bridging classical Physics, Statistics, and Mathematics with modern Machine Learning, Python, SQL, and Physics-Informed Neural Networks (PINNs).",
+      email: "shivam.malik@example.com", // <-- Apna real email yahan daalein
+      github: "https://github.com/shivamquantlab",
+      linkedin: "https://linkedin.com",  // <-- Apna real LinkedIn URL yahan daalein
+      kpis: [
+        { val: "6.86", suffix: "", label: "B.Sc. P.S.M. CGPA" },
+        { val: "3", suffix: "+", label: "Years Teaching" },
+        { val: "2", suffix: "+", label: "Yrs Video Editing" },
+        { val: "5", suffix: "h/d", label: "Daily Code Sprint" }
+      ],
+      timeline: [
+        {
+          period: "2025 — PRESENT",
+          role: "Applied Data Science & ML Portfolio Builder",
+          org: "Independent Research & Open Source · shivamquantlab",
+          desc: "Executing a structured 5-hour daily curriculum across Python, Pandas, SQL, Power BI, Statistics, and Physics-Informed Neural Networks targeting 2027 M.Sc. programs (Skoltech, HSE, NSU, Stipendium Hungaricum)."
+        },
+        {
+          period: "2022 — PRESENT",
+          role: "STEM Educator & Academic Mentor",
+          org: "Independent Tutoring (~3 Years)",
+          desc: "Taught Mathematics, Physics, and Statistics fundamentals; developed structured visual explanations and exam problem-solving frameworks."
+        },
+        {
+          period: "2023 — PRESENT",
+          role: "Freelance Video Editor & Visual Designer",
+          org: "Independent Creative Work (~2 Years)",
+          desc: "Delivered motion graphics, pacing cuts, and social-first edits using Alight Motion, Node Video, and CapCut with strong audience retention."
+        },
+        {
+          period: "2021 — 2024",
+          role: "Bachelor of Science (Physics, Statistics, Mathematics)",
+          org: "Maa Shakumbhari University · CGPA 6.86 / 10",
+          desc: "Core coursework in differential equations, probability theory, mathematical statistics, classical mechanics, and numerical methods. Class XII: 85%, Class X: 80%."
+        }
+      ],
+      skills: [
+        { name: "Python (Core, Advanced, OOP)", pct: 88 },
+        { name: "Data Manipulation (Pandas, NumPy)", pct: 85 },
+        { name: "Statistics, Probability & Applied Math", pct: 90 },
+        { name: "Machine Learning & Neural Networks (PINNs)", pct: 78 },
+        { name: "SQL & Relational Querying", pct: 82 },
+        { name: "Power BI & Analytical Dashboards", pct: 80 },
+        { name: "Physics Modeling & Differential Equations", pct: 86 },
+        { name: "Video Editing & Motion Storytelling", pct: 88 }
+      ],
+      projects: [
+        {
+          id: "pinn-pde",
+          category: "ML / Physics",
+          year: "2026",
+          title: "PINN PDE Solver Web App",
+          short: "Physics-Informed Neural Network framework solving 1D/2D heat & wave PDEs directly from governing equations and boundary losses.",
+          problem: "Traditional finite-difference solvers require dense mesh discretization and become expensive in high-dimensional or inverse physics problems.",
+          highlights: [
+            "Formulated composite loss L = L_pde + L_bc + L_ic using automatic differentiation on collocation points.",
+            "Visualized real-time spatial-temporal wave evolution and residual convergence curves.",
+            "Bridged undergraduate Physics, Statistics, and Mathematics directly into an interactive ML research demo."
+          ],
+          stack: ["Python", "PyTorch", "NumPy", "PDE Modeling", "Canvas Vis"],
+          repo: "https://github.com/shivamquantlab",
+          svg: `<svg viewBox="0 0 260 120" fill="none"><path class="svg-draw" d="M12 84 Q 55 18, 98 62 T 182 54 T 248 36" stroke="var(--accent)" stroke-width="2.5"/><path class="svg-draw" d="M12 96 Q 60 44, 108 76 T 192 66 T 248 56" stroke="#0d99ff" stroke-width="1.6" opacity="0.75"/><circle cx="98" cy="62" r="4" fill="var(--accent)"/><circle cx="182" cy="54" r="4" fill="#0d99ff"/></svg>`
+        },
+        {
+          id: "stat-engine",
+          category: "Data Science",
+          year: "2026",
+          title: "Statistical Inference & Testing Suite",
+          short: "Modular Python toolkit automating t-tests, chi-square, ANOVA, confidence intervals, and distribution diagnostics.",
+          problem: "Analysts frequently misapply parametric tests without verifying normality, variance homogeneity, or statistical power.",
+          highlights: [
+            "Implemented automated assumption checks before recommending parametric vs. non-parametric tests.",
+            "Built reusable Pandas pipelines returning p-values, effect sizes, and plain-English interpretations.",
+            "Validated outputs against textbook Stepik Statistics benchmark datasets."
+          ],
+          stack: ["Python", "SciPy", "Pandas", "Statistics"],
+          repo: "https://github.com/shivamquantlab",
+          svg: `<svg viewBox="0 0 260 120" fill="none"><path class="svg-draw" d="M20 98 C 68 98, 86 22, 130 22 C 174 22, 192 98, 240 98" stroke="var(--accent)" stroke-width="2.5"/><line x1="130" y1="22" x2="130" y2="98" stroke="#0d99ff" stroke-dasharray="4 4"/><line x1="20" y1="98" x2="240" y2="98" stroke="rgba(255,255,255,0.25)"/></svg>`
+        },
+        {
+          id: "ipl-analytics",
+          category: "Analytics & BI",
+          year: "2026",
+          title: "Cricket Matchup & Pitch Intelligence",
+          short: "Ball-by-ball statistical analysis modeling batter-vs-bowler phase matchups and venue scoring profiles across IPL stadiums.",
+          problem: "Surface-level averages hide phase-specific strike rates, bowling matchup weaknesses, and stadium pitch behavior.",
+          highlights: [
+            "Aggregated Powerplay, Middle, and Death-over efficiency splits using SQL window functions and Pandas.",
+            "Compared venue-adjusted scoring baselines across Mohali/New Chandigarh and major Indian grounds.",
+            "Designed clean visual scouting summaries for rapid pre-match insight."
+          ],
+          stack: ["Python", "Pandas", "SQL", "Power BI"],
+          repo: "https://github.com/shivamquantlab",
+          svg: `<svg viewBox="0 0 260 120" fill="none"><rect x="34" y="64" width="24" height="36" rx="4" fill="rgba(34,211,238,0.25)" stroke="var(--accent)"/><rect x="74" y="42" width="24" height="58" rx="4" fill="rgba(13,153,255,0.25)" stroke="#0d99ff"/><rect x="114" y="28" width="24" height="72" rx="4" fill="rgba(34,211,238,0.35)" stroke="var(--accent)"/><rect x="154" y="50" width="24" height="50" rx="4" fill="rgba(13,153,255,0.25)" stroke="#0d99ff"/><rect x="194" y="20" width="24" height="80" rx="4" fill="rgba(34,211,238,0.45)" stroke="var(--accent)"/></svg>`
+        },
+        {
+          id: "sql-bi",
+          category: "Analytics & BI",
+          year: "2026",
+          title: "SQL & Power BI Executive Pipeline",
+          short: "End-to-end relational database normalization, KPI cohort queries, and interactive Power BI revenue diagnostics.",
+          problem: "Fragmented operational spreadsheets slow down cohort retention tracking and margin reporting.",
+          highlights: [
+            "Authored clean CTEs and window functions for month-over-month growth, churn, and top-decile segmentation.",
+            "Modeled star-schema relationships in Power BI with dynamic DAX measures.",
+            "Delivered drill-through executive views ready for non-technical stakeholders."
+          ],
+          stack: ["SQL", "Power BI", "DAX", "Data Modeling"],
+          repo: "https://github.com/shivamquantlab",
+          svg: `<svg viewBox="0 0 260 120" fill="none"><rect x="24" y="24" width="60" height="28" rx="6" stroke="var(--accent)" stroke-width="1.8"/><rect x="100" y="68" width="60" height="28" rx="6" stroke="#0d99ff" stroke-width="1.8"/><rect x="176" y="24" width="60" height="28" rx="6" stroke="var(--accent)" stroke-width="1.8"/><path class="svg-draw" d="M84 38 H 130 V 68 M 160 82 H 206 V 52" stroke="var(--accent)" stroke-width="1.8"/></svg>`
+        },
+        {
+          id: "monte-carlo",
+          category: "ML / Physics",
+          year: "2025",
+          title: "Monte Carlo & Numerical Physics Lab",
+          short: "Stochastic simulations estimating integrals, random walks, and thermodynamic state transitions in vectorized Python.",
+          problem: "Analytic closed-form solutions break down quickly for multi-variable stochastic systems.",
+          highlights: [
+            "Vectorized 100k+ simulation paths in NumPy to achieve rapid convergence diagnostics.",
+            "Tracked O(1/sqrt(N)) error decay and variance reduction using antithetic sampling.",
+            "Packaged reproducible notebooks with clear mathematical derivations."
+          ],
+          stack: ["Python", "NumPy", "Stochastic Calculus", "Matplotlib"],
+          repo: "https://github.com/shivamquantlab",
+          svg: `<svg viewBox="0 0 260 120" fill="none"><circle cx="130" cy="60" r="42" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 4"/><path class="svg-draw" d="M40 72 L72 58 L95 76 L124 44 L152 62 L180 35 L218 48" stroke="var(--accent)" stroke-width="2"/><circle cx="124" cy="44" r="3.5" fill="#0d99ff"/><circle cx="180" cy="35" r="3.5" fill="var(--accent)"/></svg>`
+        },
+        {
+          id: "motion-pipeline",
+          category: "STEM & Creative",
+          year: "2025",
+          title: "Visual Storytelling & Motion Workflow",
+          short: "High-retention mobile editing architecture combining kinetic typography, speed-ramping, and color-graded travel narratives.",
+          problem: "Creating studio-grade motion design and crisp outdoor vlog color pipelines without desktop workstation hardware.",
+          highlights: [
+            "Built reusable keyframe graphs and expression presets in Alight Motion, Node Video, and CapCut.",
+            "Paired ND-filtered DJI Action 4 footage with disciplined pacing and sound design.",
+            "Translated technical concepts into visually clear micro-explainers."
+          ],
+          stack: ["Alight Motion", "Node Video", "CapCut", "Color Grading"],
+          repo: "https://github.com/shivamquantlab",
+          svg: `<svg viewBox="0 0 260 120" fill="none"><rect x="28" y="30" width="204" height="60" rx="10" stroke="rgba(255,255,255,0.2)"/><path class="svg-draw" d="M44 68 L84 44 L118 76 L156 40 L216 64" stroke="var(--accent)" stroke-width="2.2"/><circle cx="118" cy="76" r="4" fill="#0d99ff"/></svg>`
+        }
+      ]
+    };
+
+    /* ============================================================
+       2. HYDRATE DOM FROM RESUME_DATA
+    ============================================================ */
+    document.getElementById('hero-summary').textContent = RESUME_DATA.summary;
+    document.getElementById('id-name').textContent = RESUME_DATA.name;
+    document.getElementById('id-sub').textContent = RESUME_DATA.tagline;
+    document.getElementById('github-cta').href = RESUME_DATA.github;
+    document.getElementById('github-cta-2').href = RESUME_DATA.github;
+    document.getElementById('linkedin-cta').href = RESUME_DATA.linkedin;
+    document.getElementById('email-cta').href = 'mailto:' + RESUME_DATA.email;
+    document.getElementById('year-now').textContent = new Date().getFullYear();
+
+    // KPIs
+    const kpiStrip = document.getElementById('kpi-strip');
+    RESUME_DATA.kpis.forEach(k => {
+      const el = document.createElement('div');
+      el.className = 'kpi-card';
+      el.innerHTML = `<div class="kpi-val" data-count="${k.val}" data-suffix="${k.suffix}">0</div><div class="kpi-label">${k.label}</div>`;
+      kpiStrip.appendChild(el);
+    });
+
+    // Timeline
+    const tlList = document.getElementById('timeline-list');
+    RESUME_DATA.timeline.forEach(t => {
+      const el = document.createElement('div');
+      el.className = 'tl-item';
+      el.innerHTML = `
+        <span class="tl-dot"></span>
+        <div class="tl-period">${t.period}</div>
+        <div class="tl-role">${t.role}</div>
+        <div class="tl-org">${t.org}</div>
+        <p class="tl-desc">${t.desc}</p>`;
+      tlList.appendChild(el);
+    });
+
+    // Skills
+    const skillsList = document.getElementById('skills-list');
+    RESUME_DATA.skills.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'skill-row';
+      el.innerHTML = `
+        <div class="skill-top"><span>${s.name}</span><span>${s.pct}%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-pct="${s.pct}"></div></div>`;
+      skillsList.appendChild(el);
+    });
+
+    // Projects + Filter
+    const categories = ["All", ...new Set(RESUME_DATA.projects.map(p => p.category))];
+    const filterBar = document.getElementById('project-filters');
+    const projectsGrid = document.getElementById('projects-grid');
+    let activeCategory = "All";
+
+    function renderFilters() {
+      filterBar.innerHTML = '';
+      categories.forEach(cat => {
+        const b = document.createElement('button');
+        b.className = 'filter-btn' + (cat === activeCategory ? ' active' : '');
+        b.textContent = cat;
+        b.onclick = () => { activeCategory = cat; renderFilters(); renderProjects(); };
+        filterBar.appendChild(b);
+      });
+    }
+
+    function renderProjects() {
+      projectsGrid.innerHTML = '';
+      const list = activeCategory === "All"
+        ? RESUME_DATA.projects
+        : RESUME_DATA.projects.filter(p => p.category === activeCategory);
+
+      list.forEach((p, idx) => {
+        const card = document.createElement('article');
+        card.className = 'card project-card build-node built';
+        card.dataset.frame = `PROJECT.0${idx + 1}`;
+        card.innerHTML = `
+          <div class="project-vis">${p.svg}</div>
+          <div class="project-body">
+            <div class="project-meta"><span>${p.category}</span><span>${p.year}</span></div>
+            <h3 class="project-title">${p.title}</h3>
+            <p class="project-desc">${p.short}</p>
+            <div class="project-foot">
+              <span>${p.stack.slice(0, 3).join(' · ')}</span>
+              <span>Case Study →</span>
+            </div>
+          </div>`;
+        card.onclick = () => openProjectModal(p);
+        projectsGrid.appendChild(card);
+      });
+      attachSpotlight();
+    }
+    renderFilters();
+    renderProjects();
+
+    // Avatar interactive upload
+    document.getElementById('avatar-upload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('avatar-preview').innerHTML = `<img src="${ev.target.result}" alt="Profile photo" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Spotlight Mouse Glow
+    function attachSpotlight() {
+      document.querySelectorAll('.card').forEach(card => {
+        card.onmousemove = (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        };
+      });
+    }
+    attachSpotlight();
+
+    /* ============================================================
+       3. THEME SWITCHER & OPTIONAL WEB AUDIO ENGINE
+    ============================================================ */
+    const THEMES = {
+      cyan: { hex: '#22d3ee', name: 'Quantum Cyan' },
+      violet: { hex: '#a78bfa', name: 'Neural Violet' },
+      emerald: { hex: '#34d399', name: 'Signal Emerald' },
+      amber: { hex: '#fbbf24', name: 'Solar Amber' }
+    };
+
+    function setTheme(name) {
+      if (!THEMES[name]) return;
+      document.documentElement.setAttribute('data-theme', name);
+      document.querySelectorAll('.theme-dot').forEach(d => d.classList.toggle('active', d.dataset.setTheme === name));
+      document.querySelectorAll('.swatch-chip').forEach(s => s.classList.toggle('active', s.dataset.sw === name));
+      document.getElementById('insp-token').textContent = `--accent: ${THEMES[name].hex}`;
+    }
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.onclick = () => { setTheme(btn.dataset.setTheme); playTick(620, 0.04); };
+    });
+
+    let soundOn = false;
+    let audioCtx = null;
+    const btnSound = document.getElementById('btn-sound');
+    btnSound.onclick = () => {
+      soundOn = !soundOn;
+      btnSound.textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playTick(740, 0.05);
+    };
+    function playTick(freq = 520, dur = 0.03) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine';
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.035, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    /* ============================================================
+       4. 18-CURSOR FIGMA MULTIPLAYER SELF-BUILD ENGINE
+    ============================================================ */
+    const AGENT_NAMES = [
+      "Layout.01", "Type.02", "Grid.03", "PINN.04", "Stats.05", "Shader.06",
+      "Color.07", "SQL.08", "Bento.09", "Vector.10", "Motion.11", "Math.12",
+      "UI.13", "Token.14", "PyTorch.15", "Guide.16", "Export.17", "Core.18"
+    ];
+    const AGENT_COLORS = [
+      "#22d3ee", "#0d99ff", "#a78bfa", "#34d399", "#fbbf24", "#fb7185",
+      "#38bdf8", "#c084fc", "#4ade80", "#facc15", "#f472b6", "#60a5fa",
+      "#2dd4bf", "#818cf8", "#a3e635", "#fb923c", "#e879f9", "#22d3ee"
+    ];
+
+    const stage = document.getElementById('figma-stage');
+    const telemetryText = document.getElementById('telemetry-text');
+    const inspectorToast = document.getElementById('inspector-toast');
+    let buildAbort = false;
+    let buildTimers = [];
+
+    function clearBuildTimers() {
+      buildTimers.forEach(clearTimeout);
+      buildTimers = [];
+    }
+
+    function createCursorEl(name, color) {
+      const el = document.createElement('div');
+      el.className = 'mp-cursor';
+      el.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="${color}" stroke="#06070a" stroke-width="1.6">
+          <path d="M4 2.5L20 11.5L12.2 13.4L9.2 21L4 2.5Z"/>
+        </svg>
+        <div class="mp-tag" style="background:${color}">${name}</div>`;
+      stage.appendChild(el);
+      return el;
+    }
+
+    function spawnRipple(x, y) {
+      const r = document.createElement('div');
+      r.className = 'click-ripple';
+      r.style.left = x + 'px';
+      r.style.top = y + 'px';
+      stage.appendChild(r);
+      setTimeout(() => r.remove(), 600);
+    }
+
+    function animateKPIs() {
+      document.querySelectorAll('.kpi-val').forEach(el => {
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const isFloat = String(el.dataset.count).includes('.');
+        const start = performance.now();
+        const dur = 950;
+        function step(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const val = target * ease;
+          el.textContent = (isFloat ? val.toFixed(2) : Math.round(val)) + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function revealSkillBars() {
+      document.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = bar.dataset.pct + '%';
+      });
+    }
+
+    function finishBuildInstantly() {
+      buildAbort = true;
+      clearBuildTimers();
+      stage.innerHTML = '';
+      inspectorToast.classList.remove('show');
+      document.querySelectorAll('.build-node').forEach(n => {
+        n.classList.remove('pre-build', 'building');
+        n.classList.add('built');
+      });
+      document.getElementById('type-headline').textContent = "Building Applied AI from";
+      telemetryText.textContent = "CANVAS: 100% LIVE";
+      animateKPIs();
+      revealSkillBars();
+    }
+
+    async function runSelfBuild() {
+      buildAbort = false;
+      clearBuildTimers();
+      stage.innerHTML = '';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      const nodes = Array.from(document.querySelectorAll('.build-node'));
+      nodes.forEach(n => {
+        n.classList.remove('built', 'building');
+        n.classList.add('pre-build');
+      });
+
+      const headlineEl = document.getElementById('type-headline');
+      const fullHeadline = "Building Applied AI from";
+      headlineEl.textContent = "";
+
+      telemetryText.textContent = "AGENTS: 18 ORBITING";
+
+      const cx = window.innerWidth / 2;
+      const cy = Math.min(window.innerHeight * 0.42, 340);
+      const cursors = AGENT_NAMES.map((name, i) => ({
+        el: createCursorEl(name, AGENT_COLORS[i]),
+        x: cx, y: cy,
+        angle: (i / 18) * Math.PI * 2,
+        r: Math.min(window.innerWidth * 0.22, 130)
+      }));
+
+      // Phase 1: Orbital Vortex (650ms)
+      const orbitStart = performance.now();
+      await new Promise(resolve => {
+        function spin(now) {
+          if (buildAbort) return resolve();
+          const t = (now - orbitStart) / 650;
+          cursors.forEach((c, i) => {
+            const ang = c.angle + t * 3.8;
+            const rad = c.r * (0.35 + 0.65 * Math.sin(t * Math.PI));
+            c.x = cx + Math.cos(ang) * rad;
+            c.y = cy + Math.sin(ang) * (rad * 0.68);
+            c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+          });
+          if (t < 1) requestAnimationFrame(spin);
+          else resolve();
+        }
+        requestAnimationFrame(spin);
+      });
+      if (buildAbort) return;
+
+      // Phase 2: Burst to visible Hero & top nodes + Draw Figma boxes + Smart Guides
+      telemetryText.textContent = "AGENTS: 18 ASSEMBLING";
+      const visibleTargets = nodes.slice(0, 6);
+
+      // Typewriter on headline concurrently
+      let charIdx = 0;
+      const typeLoop = () => {
+        if (buildAbort) return;
+        if (charIdx <= fullHeadline.length) {
+          headlineEl.textContent = fullHeadline.slice(0, charIdx++);
+          buildTimers.push(setTimeout(typeLoop, 32));
+        }
+      };
+      typeLoop();
+
+      // Dispatch cursors to frame corners
+      visibleTargets.forEach((node, idx) => {
+        buildTimers.push(setTimeout(() => {
+          if (buildAbort) return;
+          const rect = node.getBoundingClientRect();
+          const inView = rect.top < window.innerHeight + 120 && rect.bottom > -60;
+          node.classList.remove('pre-build');
+          node.classList.add('building');
+          playTick(440 + idx * 55, 0.03);
+
+          if (inView) {
+            // Move 3 cursors to this node
+            for (let k = 0; k < 3; k++) {
+              const c = cursors[(idx * 3 + k) % cursors.length];
+              const tx = rect.left + (k === 0 ? 12 : k === 1 ? rect.width - 24 : rect.width * 0.5);
+              const ty = rect.top + (k === 0 ? 14 : k === 1 ? rect.height - 20 : rect.height * 0.4);
+              c.el.style.transition = 'transform 0.42s cubic-bezier(0.16, 1, 0.3, 1)';
+              c.el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+            }
+            spawnRipple(rect.left + 16, rect.top + 16);
+
+            // Figma wireframe box + dimension pill
+            const box = document.createElement('div');
+            box.className = 'figma-box';
+            box.style.left = rect.left + 'px';
+            box.style.top = rect.top + 'px';
+            box.style.width = rect.width + 'px';
+            box.style.height = rect.height + 'px';
+            box.innerHTML = `<div class="figma-label">${node.dataset.frame || 'FRAME'}</div><div class="figma-dim">${Math.round(rect.width)} × ${Math.round(rect.height)} px</div>`;
+            stage.appendChild(box);
+
+            // Smart alignment guide flash
+            const guide = document.createElement('div');
+            guide.className = 'smart-guide h';
+            guide.style.top = rect.top + 'px';
+            stage.appendChild(guide);
+
+            buildTimers.push(setTimeout(() => {
+              box.style.opacity = '0';
+              guide.style.opacity = '0';
+              node.classList.remove('building');
+              node.classList.add('built');
+              setTimeout(() => { box.remove(); guide.remove(); }, 350);
+            }, 520));
+          } else {
+            node.classList.remove('building');
+            node.classList.add('built');
+          }
+        }, idx * 240));
+      });
+
+      // Phase 3: Live Color Inspector Theme Flash
+      buildTimers.push(setTimeout(() => {
+        if (buildAbort) return;
+        inspectorToast.classList.add('show');
+        const cycle = ['violet', 'emerald', 'amber', 'cyan'];
+        cycle.forEach((th, i) => {
+          buildTimers.push(setTimeout(() => {
+            if (buildAbort) return;
+            setTheme(th);
+            playTick(540 + i * 70, 0.03);
+          }, i * 320));
+        });
+      }, 1050));
+
+      // Phase 4: Complete Build & Dismiss Cursors smoothly
+      buildTimers.push(setTimeout(() => {
+        if (buildAbort) return;
+        cursors.forEach(c => {
+          c.el.style.opacity = '0';
+          c.el.style.transform += ' scale(0.5)';
+        });
+        inspectorToast.classList.remove('show');
+        nodes.forEach(n => {
+          n.classList.remove('pre-build', 'building');
+          n.classList.add('built');
+        });
+        headlineEl.textContent = fullHeadline;
+        telemetryText.textContent = "CANVAS: 100% LIVE";
+        animateKPIs();
+        revealSkillBars();
+        setTimeout(() => { stage.innerHTML = ''; }, 500);
+      }, 2450));
+    }
+
+    document.getElementById('btn-replay').onclick = () => runSelfBuild();
+    document.getElementById('btn-skip').onclick = () => finishBuildInstantly();
+    document.getElementById('btn-print').onclick = () => window.print();
+
+    // Intersection Observer ensures lower sections stay crisp & skills animate on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('pre-build', 'building');
+          entry.target.classList.add('built');
+          if (entry.target.id === 'experience') revealSkillBars();
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.build-node, #experience').forEach(el => io.observe(el));
+
+    /* ============================================================
+       5. INTERACTIVE 60FPS PINN PDE SIMULATION CANVAS
+    ============================================================ */
+    (function initPINN() {
+      const canvas = document.getElementById('pinn-canvas');
+      const ctx = canvas.getContext('2d');
+      const mPde = document.getElementById('m-pde');
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pointer = { x: 0.5, y: 0.5, active: false, energy: 0 };
+
+      function resize() {
+        const r = canvas.getBoundingClientRect();
+        W = r.width; H = r.height;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function updatePtr(clientX, clientY) {
+        const r = canvas.getBoundingClientRect();
+        pointer.x = (clientX - r.left) / r.width;
+        pointer.y = (clientY - r.top) / r.height;
+        pointer.active = true;
+        pointer.energy = 1;
+      }
+      canvas.addEventListener('mousemove', e => updatePtr(e.clientX, e.clientY));
+      canvas.addEventListener('mouseleave', () => { pointer.active = false; });
+      canvas.addEventListener('touchmove', e => {
+        if (e.touches[0]) updatePtr(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      let t = 0;
+      const cols = 22, rows = 14;
+
+      function render() {
+        t += 0.028;
+        pointer.energy *= 0.96;
+        ctx.clearRect(0, 0, W, H);
+
+        const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22d3ee';
+        const pts = [];
+
+        for (let r = 0; r < rows; r++) {
+          const rowArr = [];
+          for (let c = 0; c < cols; c++) {
+            const u = c / (cols - 1);
+            const v = r / (rows - 1);
+            const dx = u - pointer.x;
+            const dy = v - pointer.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const perturb = pointer.energy * Math.exp(-dist * 7) * Math.cos(dist * 24 - t * 4) * 28;
+            const wave = Math.sin(u * 5.2 + t) * Math.cos(v * 4.1 - t * 0.8) * 14
+                       + Math.sin((u + v) * 6 - t * 1.3) * 6
+                       + perturb;
+
+            // Isometric-ish 2.5D projection
+            const px = W * 0.08 + u * W * 0.84 + (v - 0.5) * 26;
+            const py = H * 0.22 + v * H * 0.62 - wave;
+            rowArr.push({ x: px, y: py, z: wave });
+          }
+          pts.push(rowArr);
+        }
+
+        // Draw mesh lines
+        ctx.lineWidth = 1;
+        for (let r = 0; r < rows; r++) {
+          ctx.beginPath();
+          for (let c = 0; c < cols; c++) {
+            const p = pts[r][c];
+            if (c === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = `rgba(255,255,255,0.12)`;
+          ctx.stroke();
+        }
+        for (let c = 0; c < cols; c++) {
+          ctx.beginPath();
+          for (let r = 0; r < rows; r++) {
+            const p = pts[r][c];
+            if (r === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = `rgba(13,153,255,0.22)`;
+          ctx.stroke();
+        }
+
+        // Draw glowing collocation nodes
+        for (let r = 0; r < rows; r += 2) {
+          for (let c = 0; c < cols; c += 2) {
+            const p = pts[r][c];
+            const intensity = Math.min(1, Math.max(0.25, (p.z + 22) / 44));
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.8 + intensity * 1.8, 0, Math.PI * 2);
+            ctx.fillStyle = accent;
+            ctx.globalAlpha = intensity;
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        if (Math.floor(t * 20) % 10 === 0) {
+          const loss = (1.1 + Math.abs(Math.sin(t)) * 0.6 + pointer.energy * 3.4).toFixed(2);
+          mPde.textContent = `${loss}e-4`;
+        }
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+
+    /* ============================================================
+       6. 760-CURSOR KINETIC SWARM FINALE
+    ============================================================ */
+    (function initSwarm() {
+      const canvas = document.getElementById('swarm-canvas');
+      const ctx = canvas.getContext('2d');
+      const off = document.createElement('canvas');
+      const octx = off.getContext('2d');
+      const label = document.getElementById('swarm-count-label');
+
+      const COUNT = window.innerWidth < 640 ? 420 : 760;
+      label.textContent = `${COUNT} VECTOR CURSORS · INTERACTIVE PHYSICS`;
+
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const particles = [];
+      let currentWord = "SHIVAM";
+      const mouse = { x: -9999, y: -9999, active: false };
+
+      for (let i = 0; i < COUNT; i++) {
+        particles.push({
+          x: Math.random() * 800,
+          y: Math.random() * 320,
+          vx: 0, vy: 0,
+          tx: 400, ty: 160,
+          color: AGENT_COLORS[i % AGENT_COLORS.length],
+          ang: 0
+        });
+      }
+
+      function sampleWord(word) {
+        currentWord = (word || "SHIVAM").toUpperCase();
+        off.width = Math.max(300, Math.floor(W));
+        off.height = Math.max(200, Math.floor(H));
+        octx.clearRect(0, 0, off.width, off.height);
+
+        const fontSize = Math.min(off.width / Math.max(currentWord.length * 0.66, 3.2), off.height * 0.52, 130);
+        octx.fillStyle = '#fff';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.font = `800 ${fontSize}px "Bricolage Grotesque", sans-serif`;
+        octx.fillText(currentWord, off.width / 2, off.height / 2);
+
+        const img = octx.getImageData(0, 0, off.width, off.height).data;
+        const pts = [];
+        const step = window.innerWidth < 640 ? 5 : 4;
+        for (let y = 0; y < off.height; y += step) {
+          for (let x = 0; x < off.width; x += step) {
+            if (img[(y * off.width + x) * 4 + 3] > 128) pts.push({ x, y });
+          }
+        }
+        if (!pts.length) return;
+        for (let i = 0; i < particles.length; i++) {
+          const target = pts[Math.floor((i / particles.length) * pts.length) % pts.length];
+          particles[i].tx = target.x + (Math.random() - 0.5) * 2;
+          particles[i].ty = target.y + (Math.random() - 0.5) * 2;
+        }
+      }
+
+      function resize() {
+        const r = canvas.getBoundingClientRect();
+        W = r.width; H = r.height;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sampleWord(currentWord);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function shockwave(x, y) {
+        particles.forEach(p => {
+          const dx = p.x - x, dy = p.y - y;
+          const d = Math.hypot(dx, dy) + 1;
+          if (d < 190) {
+            const f = (190 - d) * 0.14;
+            p.vx += (dx / d) * f;
+            p.vy += (dy / d) * f;
+          }
+        });
+        playTick(320, 0.05);
+      }
+
+      canvas.addEventListener('mousemove', e => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.active = true;
+      });
+      canvas.addEventListener('mouseleave', () => { mouse.active = false; });
+      canvas.addEventListener('click', e => {
+        const r = canvas.getBoundingClientRect();
+        shockwave(e.clientX - r.left, e.clientY - r.top);
+      });
+      canvas.addEventListener('touchstart', e => {
+        if (!e.touches[0]) return;
+        const r = canvas.getBoundingClientRect();
+        shockwave(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
+      }, { passive: true });
+
+      document.querySelectorAll('.swarm-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.swarm-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          sampleWord(btn.dataset.word);
+          playTick(680, 0.04);
+        };
+      });
+      document.getElementById('swarm-custom').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          document.querySelectorAll('.swarm-btn').forEach(b => b.classList.remove('active'));
+          sampleWord(val);
+        }
+      });
+
+      function tick() {
+        ctx.clearRect(0, 0, W, H);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const ax = (p.tx - p.x) * 0.068;
+          const ay = (p.ty - p.y) * 0.068;
+          p.vx = (p.vx + ax) * 0.82;
+          p.vy = (p.vy + ay) * 0.82;
+
+          if (mouse.active) {
+            const dx = p.x - mouse.x, dy = p.y - mouse.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 8500 && d2 > 1) {
+              const d = Math.sqrt(d2);
+              const f = (92 - d) * 0.16;
+              p.vx += (dx / d) * f;
+              p.vy += (dy / d) * f;
+            }
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Draw tiny crisp vector cursor arrow
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, 7.5);
+          ctx.lineTo(2.4, 5.5);
+          ctx.lineTo(5.6, 5.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* ============================================================
+       7. PROJECT MODAL & CMD+K COMMAND PALETTE
+    ============================================================ */
+    const pm = document.getElementById('project-modal');
+    function openProjectModal(p) {
+      document.getElementById('pm-cat').textContent = `${p.category} · ${p.year}`;
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-problem').textContent = p.problem;
+      document.getElementById('pm-highlights').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('pm-stack').innerHTML = p.stack.map(s => `<span class="mini-pill">${s}</span>`).join('');
+      document.getElementById('pm-repo').href = p.repo;
+      pm.classList.add('open');
+      playTick(600, 0.03);
+    }
+    const closePM = () => pm.classList.remove('open');
+    document.getElementById('pm-close').onclick = closePM;
+    document.getElementById('pm-close-2').onclick = closePM;
+    pm.onclick = (e) => { if (e.target === pm) closePM(); };
+
+    // Command Palette
+    const cmdModal = document.getElementById('cmd-modal');
+    const cmdInput = document.getElementById('cmd-input');
+    const cmdList = document.getElementById('cmd-list');
+    const COMMANDS = [
+      { label: "Replay 18-Cursor Self-Build", hint: "Animation", run: () => runSelfBuild() },
+      { label: "Jump to Flagship Projects", hint: "#projects", run: () => location.hash = "#projects" },
+      { label: "Jump to Cursor Swarm Finale", hint: "#swarm", run: () => location.hash = "#swarm" },
+      { label: "Theme: Quantum Cyan", hint: "#22d3ee", run: () => setTheme('cyan') },
+      { label: "Theme: Neural Violet", hint: "#a78bfa", run: () => setTheme('violet') },
+      { label: "Theme: Signal Emerald", hint: "#34d399", run: () => setTheme('emerald') },
+      { label: "Theme: Solar Amber", hint: "#fbbf24", run: () => setTheme('amber') },
+      { label: "Export ATS-Friendly CV / PDF", hint: "Print", run: () => window.print() },
+      { label: "Open GitHub Profile", hint: "shivamquantlab", run: () => window.open(RESUME_DATA.github, '_blank') }
+    ];
+
+    function renderCommands(q = '') {
+      const term = q.toLowerCase();
+      cmdList.innerHTML = '';
+      COMMANDS.filter(c => c.label.toLowerCase().includes(term) || c.hint.toLowerCase().includes(term))
+        .forEach(c => {
+          const b = document.createElement('button');
+          b.className = 'cmd-item';
+          b.innerHTML = `<span>${c.label}</span><span>${c.hint}</span>`;
+          b.onclick = () => { cmdModal.classList.remove('open'); c.run(); };
+          cmdList.appendChild(b);
+        });
+    }
+    function openCmd() {
+      cmdInput.value = '';
+      renderCommands('');
+      cmdModal.classList.add('open');
+      setTimeout(() => cmdInput.focus(), 50);
+    }
+    document.getElementById('btn-cmd').onclick = openCmd;
+    cmdInput.addEventListener('input', e => renderCommands(e.target.value));
+    cmdModal.onclick = (e) => { if (e.target === cmdModal) cmdModal.classList.remove('open'); };
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') { pm.classList.remove('open'); cmdModal.classList.remove('open'); }
+    });
+
+    // Launch self-build smoothly on page ready
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(runSelfBuild, 150);
+    });
+  </script>
+</body>
+</html>
